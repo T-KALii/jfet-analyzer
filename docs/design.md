@@ -29,10 +29,10 @@ Shockley & Self-Bias Calculation Layer: คำนวณค่า Transfer Charac
 ## 5. Architecture & Data Flow Diagram
 ```mermaid
 flowchart LR
-    A["1. Input<br/>IDSS, VP, VGS<br/>VDD, RD, RS, Units"] --> B["2. Validate<br/>Units & VP < 0<br/>Cutoff / VGS > 0 / Sat Warns"]
-    B --> C["3. Transfer Model<br/>Shockley ID(VGS)<br/>Cutoff & VGS > 0 Flags"]
-    B --> D["4. Self-Bias Solver<br/>Q-Point: IDQ, VGSQ, VDSQ<br/>Saturation Check"]
-    C --> E["5. Result + Plot<br/>Transfer Curve, Q-Point<br/>Status & Warnings"]
+    A["1. Input<br/>IDSS, VP, VGS<br/>VDD, RD, RS<br/>+ Units"] --> B["2. Validate<br/>Units & VP < 0<br/>Cutoff / VGS > 0<br/>Sat Warnings"]
+    B --> C["3. Transfer Model<br/>Shockley ID(VGS)<br/>Cutoff & VGS>0"]
+    B --> D["4. Self-Bias Solver<br/>IDQ, VGSQ, VDSQ<br/>Saturation Check"]
+    C --> E["5. Result + Plot<br/>Curve & Q-Point<br/>Status & Warnings"]
     D --> E
 ```
 
