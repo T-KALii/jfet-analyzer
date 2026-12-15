@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JFET Analyzer — เครื่องคำนวณ N-Channel JFET</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M8 14h8v20H8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M20 10h12v28H20z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M24 18h4M24 24h4M24 30h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M36 24h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>JFET Analyzer</h1>
+      <p>เครื่องคำนวณกราฟ Transfer Characteristic และจุดทำงาน DC Self-Bias ของ N-channel JFET ตามสมการ Shockley</p>
+    </div>
+    <div class="header-tags">
+      <span class="tag">N-channel</span>
+      <span class="tag">DC analysis</span>
+      <span class="tag">Shockley model</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ================= INPUT PANEL ================= -->
+    <section class="card inputs" aria-labelledby="input-title">
+      <h2 id="input-title">ข้อมูลนำเข้า / ค่าที่ป้อน</h2>
+
+      <div class="group">
+        <h3>1. พารามิเตอร์อุปกรณ์</h3>
+
+        <label class="field">
+          <span class="field-label">IDSS <small>กระแสที่ VGS = 0</small></span>
+          <span class="field-control">
+            <input type="number" id="idss" value="8" step="any" inputmode="decimal">
+            <select id="idssUnit" aria-label="หน่วย IDSS">
+              <option value="ma" selected>mA</option>
+              <option value="a">A</option>
+              <option value="ua">µA</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">VP <small>VGS(off), ต้องเป็นลบ</small></span>
+          <span class="field-control">
+            <input type="number" id="vp" value="-4" step="any" inputmode="decimal">
+            <select id="vpUnit" aria-label="หน่วย VP">
+              <option value="v" selected>V</option>
+              <option value="mv">mV</option>
+            </select>
+          </span>
+        </label>
+
+        <div class="field-pair">
+          <label class="field">
+            <span class="field-label">VGS min</span>
+            <span class="field-control">
+              <input type="number" id="vgsMin" value="-4" step="any" inputmode="decimal">
+              <select id="vgsMinUnit" aria-label="หน่วย VGS min">
+                <option value="v" selected>V</option>
+                <option value="mv">mV</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">VGS max</span>
+            <span class="field-control">
+              <input type="number" id="vgsMax" value="0" step="any" inputmode="decimal">
+              <select id="vgsMaxUnit" aria-label="หน่วย VGS max">
+                <option value="v" selected>V</option>
+                <option value="mv">mV</option>
+              </select>
+            </span>
+          </label>
+        </div>
+        <p class="hint">ช่วงสวีปสำหรับกราฟและตาราง (ค่าเริ่มต้น: VP → 0 V)</p>
+      </div>
+
+      <div class="group">
+        <h3>2. วงจร Self-Bias</h3>
+
+        <label class="field">
+          <span class="field-label">VDD <small>แหล่งจ่าย</small></span>
+          <span class="field-control">
+            <input type="number" id="vdd" value="15" step="any" inputmode="decimal">
+            <select id="vddUnit" aria-label="หน่วย VDD">
+              <option value="v" selected>V</option>
+              <option value="mv">mV</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">RD <small>ตัวต้านทาน Drain</small></span>
+          <span class="field-control">
+            <input type="number" id="rd" value="2" step="any" inputmode="decimal">
+            <select id="rdUnit" aria-label="หน่วย RD">
+              <option value="kohm" selected>kΩ</option>
+              <option value="ohm">Ω</option>
+              <option value="mohm">MΩ</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">RS <small>ตัวต้านทาน Source</small></span>
+          <span class="field-control">
+            <input type="number" id="rs" value="1" step="any" inputmode="decimal">
+            <select id="rsUnit" aria-label="หน่วย RS">
+              <option value="kohm" selected>kΩ</option>
+              <option value="ohm">Ω</option>
+              <option value="mohm">MΩ</option>
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <div class="group presets">
+        <h3>ตัวอย่างทดสอบ</h3>
+        <div class="preset-grid">
+          <button type="button" class="preset" data-preset="case15">Case 15 V</button>
+          <button type="button" class="preset" data-preset="case6">Case 6 V</button>
+          <button type="button" class="preset" data-preset="idss12">IDSS 12 mA</button>
+          <button type="button" class="preset" data-preset="rs0">RS = 0</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="calcBtn" class="btn primary">คำนวณผลลัพธ์</button>
+        <button type="button" id="resetBtn" class="btn ghost">รีเซ็ต</button>
+      </div>
+
+      <div class="group probe">
+        <h3>คำนวณ ID ที่ VGS เดี่ยว</h3>
+        <div class="probe-row">
+          <input type="number" id="probeVgs" value="-2" step="any" inputmode="decimal" aria-label="ค่า VGS ที่ต้องการคำนวณ">
+          <select id="probeUnit" aria-label="หน่วย VGS">
+            <option value="v" selected>V</option>
+            <option value="mv">mV</option>
+          </select>
+          <button type="button" id="probeBtn" class="btn small">หา ID</button>
+        </div>
+        <div id="probeResult" class="probe-result" aria-live="polite">ป้อน VGS แล้วกด “หา ID”</div>
+      </div>
+
+      <aside class="circuit-note">
+        <strong>สมการที่ใช้</strong>
+        <ul>
+          <li>ID = IDSS (1 − VGS / VP)²</li>
+          <li>VGS = −ID · RS</li>
+          <li>VDS = VDD − ID (RD + RS)</li>
+          <li>VDS(sat) = VGS − VP</li>
+        </ul>
+        <span>หน่วยภายใน: mA · V · kΩ (VGS [V] = −ID [mA] × RS [kΩ])</span>
+      </aside>
+    </section>
+
+    <!-- ================= RESULTS PANEL ================= -->
+    <section class="card results" aria-labelledby="result-title">
+      <div class="results-head">
+        <h2 id="result-title">ผลลัพธ์ / ผลการคำนวณ</h2>
+        <button type="button" id="copyBtn" class="btn small ghost">คัดลอกสรุป</button>
+      </div>
+
+      <div id="validation" class="notice" aria-live="polite">กด “คำนวณผลลัพธ์” เพื่อเริ่มวิเคราะห์</div>
+
+      <div id="qGrid" class="q-grid" hidden>
+        <div class="q-card">
+          <span class="q-label">IDQ</span>
+          <strong id="outIdq">—</strong><span class="q-unit">mA</span>
+          <small>กระแส Drain ที่จุดทำงาน</small>
+        </div>
+        <div class="q-card">
+          <span class="q-label">VGSQ</span>
+          <strong id="outVgsq">—</strong><span class="q-unit">V</span>
+          <small>แรงดัน Gate-Source</small>
+        </div>
+        <div class="q-card">
+          <span class="q-label">VDSQ</span>
+          <strong id="outVdsq">—</strong><span class="q-unit">V</span>
+          <small>แรงดัน Drain-Source</small>
+        </div>
+        <div class="q-card">
+          <span class="q-label">VDS(sat)</span>
+          <strong id="outVdssat">—</strong><span class="q-unit">V</span>
+          <small>ขั้นต่ำเพื่ออยู่ในโหมดอิ่มตัว</small>
+        </div>
+      </div>
+
+      <div id="statusPanel" class="status-panel" hidden>
+        <span id="statusBadge" class="badge"></span>
+        <ul id="warningList"></ul>
+      </div>
+
+      <div id="workPanel" class="work-panel" hidden>
+        <h3>ขั้นตอนการคำนวณ <span class="muted">(ตรวจสอบได้)</span></h3>
+        <div id="workSteps" class="work-steps"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Transfer Curve &amp; Self-Bias Load Line</h3>
+          <span id="chartMeta" class="muted"></span>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="chart" width="860" height="450" aria-label="กราฟ ID เทียบ VGS"></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+        <div class="legend">
+          <span><i class="swatch curve"></i> ID(VGS) ตาม Shockley</span>
+          <span><i class="swatch load"></i> Bias line ID = −VGS / RS</span>
+          <span><i class="swatch point"></i> Q-point</span>
+          <span><i class="swatch vp"></i> VP (pinch-off)</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="chart-head">
+          <h3>ตารางค่าจากการสวีป VGS</h3>
+          <button type="button" id="csvBtn" class="btn small ghost">ดาวน์โหลด CSV</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>VGS (V)</th><th>ID (mA)</th><th>สถานะ</th></tr>
+            </thead>
+            <tbody id="sweepBody">
+              <tr><td colspan="3" class="empty">ยังไม่มีข้อมูล</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="tableNote" class="hint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>พอร์ตจาก <code>T-KALii/jfet-analyzer</code> · รองรับเฉพาะ N-channel JFET แบบจำลอง Shockley (DC) · ไม่รองรับ MOSFET / AC / SPICE</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
