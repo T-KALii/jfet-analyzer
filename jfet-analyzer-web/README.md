@@ -1,6 +1,6 @@
-# JFET Analyzer (Web)
+﻿# JFET Analyzer (Web)
 
-เว็บคำนวณแบบฝังตัว (ไม่ต้องติดตั้ง/ไม่มี dependency) ที่พอร์ตตรรกะจาก [T-KALii/jfet-analyzer](https://github.com/T-KALii/jfet-analyzer) ไปเป็น HTML/CSS/JavaScript ธรรมดา
+เว็บคำนวณแบบฝังตัว (ไม่ต้องติดตั้ง/ไม่มี dependency) ที่พอร์ตตรรกะจาก [jfet-analyzer-web/index.html](https://github.com/T-KALii/jfet-analyzer/blob/main/jfet-analyzer-web/index.html) ไปเป็น HTML/CSS/JavaScript ธรรมดา
 
 ## วิธีใช้
 
@@ -52,3 +52,4 @@ Saturation ใช้ได้เมื่อ VDSQ ≥ VDS(sat) และ VDSQ �
 ## ขอบเขต
 
 รองรับเฉพาะ **N-channel JFET แบบจำลอง Shockley (DC)** ไม่รองรับ MOSFET, AC small-signal, SPICE/ngspice ตามที่ระบุไว้ใน `docs/ideas.md` ของ repo ต้นฉบับ
+
