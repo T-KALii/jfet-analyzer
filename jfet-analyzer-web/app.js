@@ -1,4 +1,4 @@
-/* FET Bias & Q-Point Analyzer (Lab 06) - extends Lab 5 JFET analyzer
+﻿/* FET Bias & Q-Point Analyzer (Lab 06) - extends Lab 5 JFET analyzer
  * Internal units: ID in mA, voltages in V, resistances in kฮฉ, K in mA/V^2.
  */
 const $ = (id) => document.getElementById(id);
