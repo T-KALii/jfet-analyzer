@@ -1,5 +1,5 @@
 /* FET Bias & Q-Point Analyzer (Lab 06) - extends Lab 5 JFET analyzer
- * Internal units: ID in mA, voltages in V, resistances in k\u0e2e\u0e09, K in mA/V^2.
+ * Internal units: ID in mA, voltages in V, resistances in k\u03a9, K in mA/V^2.
  */
 const $ = (id) => document.getElementById(id);
 
@@ -15,7 +15,7 @@ const BIAS_OPTIONS = {
     { value: 'divider', label: 'Voltage-Divider Bias', caseId: 'EE03' },
   ],
   dmos: [
-    { value: 'fixed', label: 'Fixed Bias (\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0e01\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u201c\u0e40\u0e18\u0e15 VGS=0 \u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089)', caseId: 'EE04' },
+    { value: 'fixed', label: 'Fixed Bias (\u0e23\u0e27\u0e21\u0e01\u0e23\u0e13\u0e35 VGS=0 \u0e44\u0e14\u0e49)', caseId: 'EE04' },
     { value: 'self', label: 'Self-Bias', caseId: 'EE05' },
     { value: 'divider', label: 'Voltage-Divider Bias', caseId: 'EE06' },
   ],
@@ -44,19 +44,19 @@ let lastResult = null;
 function num(id, label) {
   const raw = $(id).value.trim();
   const n = Number(raw);
-  if (raw === '' || !Number.isFinite(n)) throw new Error(`${label} \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u2022\u0e40\u0e18\u0e11\u0e40\u0e18\u0e07\u0e40\u0e19\u20ac\u0e40\u0e18\u0e05\u0e40\u0e18\u0082`);
+  if (raw === '' || !Number.isFinite(n)) throw new Error(`${label} \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02`);
   return n;
 }
 function convert(value, unit, table, label) {
-  if (!(unit in table)) throw new Error(`\u0e40\u0e18\u0e0b\u0e40\u0e18\u0099\u0e40\u0e19\u0088\u0e40\u0e18\u0e07\u0e40\u0e18\u0e02\u0e40\u0e18\u0082\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087 ${label} \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e03\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a`);
+  if (!(unit in table)) throw new Error(`\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e02\u0e2d\u0e07 ${label} \u0e44\u0e21\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a`);
   return value * table[unit];
 }
-function fmt(v, d=4) { return Number.isFinite(v) ? v.toFixed(d) : '\u0e42\u20ac\u201d'; }
+function fmt(v, d=4) { return Number.isFinite(v) ? v.toFixed(d) : '\u2014'; }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 function getCaseId(device, bias) {
   const opt = (BIAS_OPTIONS[device] || []).find(o => o.value === bias);
-  return opt ? opt.caseId : '\u0e42\u20ac\u201d';
+  return opt ? opt.caseId : '\u2014';
 }
 
 function currentCaseId() {
@@ -108,15 +108,15 @@ function syncVisibility() {
 
   // hints
   const hints = {
-    'jfet:fixed': 'Fixed Bias: VGS = VGG (source \u0e40\u0e18\u0e05\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e07\u0e40\u0e18\u201d\u0e40\u0e19\u008c). \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a JFET N-channel \u0e40\u0e19\u0082\u0e40\u0e18\u201d\u0e40\u0e18\u0e02\u0e40\u0e18\u2014\u0e40\u0e18\u0e11\u0e40\u0e19\u0088\u0e40\u0e18\u0e07\u0e40\u0e19\u0084\u0e40\u0e18\u009b VGG \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u0e05\u0e40\u0e18\u009a.',
-    'jfet:self': 'Self-Bias: VG\u0e42\u0089\u00880 (\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 RG), VS=ID\u0e22\u0e17RS \u0e40\u0e18\u201d\u0e40\u0e18\u0e11\u0e40\u0e18\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u0e11\u0e40\u0e19\u0089\u0e40\u0e18\u0099 VGS = \u0e42\u0088\u2019ID\u0e22\u0e17RS.',
-    'jfet:divider': 'Voltage-Divider: VG = VDD\u0e22\u0e17R2/(R1+R2), VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS.',
-    'dmos:fixed': 'Fixed Bias: VGS = VGG. d-MOSFET \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u2013\u0e40\u0e18\u2014\u0e40\u0e18\u0e13\u0e40\u0e18\u0087\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088 VGS \u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u0e05\u0e40\u0e18\u009a/\u0e40\u0e18\u0e08\u0e40\u0e18\u0e19\u0e40\u0e18\u0099\u0e40\u0e18\u0e02\u0e40\u0e19\u008c/\u0e40\u0e18\u009a\u0e40\u0e18\u0e07\u0e40\u0e18\u0081\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089 (\u0e40\u0e18\u2022\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e19\u0082\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e05).',
-    'dmos:self': 'Self-Bias: VG\u0e42\u0089\u00880, VGS = \u0e42\u0088\u2019ID\u0e22\u0e17RS (\u0e40\u0e19\u0083\u0e40\u0e18\u008a\u0e40\u0e19\u0089\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u0081\u0e40\u0e18\u0e11\u0e40\u0e18\u009a d-MOSFET).',
-    'dmos:divider': 'Voltage-Divider: VG = VDD\u0e22\u0e17R2/(R1+R2), VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS.',
-    'emos:fixed': 'Fixed Bias: VGS = VGG. \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e01\u0e40\u0e18\u0e15 VGS > VT \u0e40\u0e18\u0088\u0e40\u0e18\u0e16\u0e40\u0e18\u0087\u0e40\u0e18\u0088\u0e40\u0e18\u0e10\u0e40\u0e18\u0099\u0e40\u0e18\u0e13\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e10\u0e40\u0e19\u0081\u0e40\u0e18\u0e0a (\u0e40\u0e18\u0e01\u0e40\u0e18\u0e14\u0e40\u0e18\u0089\u0e40\u0e18\u0e10\u0e40\u0e18\u0099\u0e40\u0e18\u0e11\u0e40\u0e19\u0089\u0e40\u0e18\u0099 Cutoff).',
-    'emos:divider': 'Voltage-Divider: VG = VDD\u0e22\u0e17R2/(R1+R2), VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u20ac\u0e40\u0e18\u009e\u0e40\u0e18\u0e15\u0e40\u0e18\u0e02\u0e40\u0e18\u0087\u0e40\u0e18\u009e\u0e40\u0e18\u0e0d\u0e40\u0e19\u0083\u0e40\u0e18\u0e0b\u0e40\u0e19\u0089 > VT.',
-    'emos:feedback': 'Drain-to-Gate Feedback: Gate \u0e40\u0e18\u2022\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d Drain \u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 RG (IG\u0e42\u0089\u00880), source \u0e40\u0e18\u0e05\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e07\u0e40\u0e18\u201d\u0e40\u0e19\u008c \u0e42\u0087\u2019 VGS \u0e42\u0089\u0088 VD = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17RD.',
+    'jfet:fixed': 'Fixed Bias: VGS = VGG (source \u0e25\u0e07\u0e01\u0e23\u0e32\u0e27\u0e14\u0e4c). \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a JFET N-channel \u0e42\u0e14\u0e22\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b VGG \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e25\u0e1a.',
+    'jfet:self': 'Self-Bias: VG\u22480 (\u0e1c\u0e48\u0e32\u0e19 RG), VS=ID\u00b7RS \u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19 VGS = \u2212ID\u00b7RS.',
+    'jfet:divider': 'Voltage-Divider: VG = VDD\u00b7R2/(R1+R2), VGS = VG \u2212 ID\u00b7RS.',
+    'dmos:fixed': 'Fixed Bias: VGS = VGG. d-MOSFET \u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e17\u0e33\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48 VGS \u0e40\u0e1b\u0e47\u0e19\u0e25\u0e1a/\u0e28\u0e39\u0e19\u0e22\u0e4c/\u0e1a\u0e27\u0e01\u0e44\u0e14\u0e49 (\u0e15\u0e32\u0e21\u0e42\u0e21\u0e40\u0e14\u0e25).',
+    'dmos:self': 'Self-Bias: VG\u22480, VGS = \u2212ID\u00b7RS (\u0e43\u0e0a\u0e49\u0e44\u0e14\u0e49\u0e01\u0e31\u0e1a d-MOSFET).',
+    'dmos:divider': 'Voltage-Divider: VG = VDD\u00b7R2/(R1+R2), VGS = VG \u2212 ID\u00b7RS.',
+    'emos:fixed': 'Fixed Bias: VGS = VGG. \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35 VGS > VT \u0e08\u0e36\u0e07\u0e08\u0e30\u0e19\u0e33\u0e01\u0e23\u0e30\u0e41\u0e2a (\u0e21\u0e34\u0e09\u0e30\u0e19\u0e31\u0e49\u0e19 Cutoff).',
+    'emos:divider': 'Voltage-Divider: VG = VDD\u00b7R2/(R1+R2), VGS = VG \u2212 ID\u00b7RS \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e1e\u0e2d\u0e43\u0e2b\u0e49 > VT.',
+    'emos:feedback': 'Drain-to-Gate Feedback: Gate \u0e15\u0e48\u0e2d Drain \u0e1c\u0e48\u0e32\u0e19 RG (IG\u22480), source \u0e25\u0e07\u0e01\u0e23\u0e32\u0e27\u0e14\u0e4c \u21d2 VGS \u2248 VD = VDD \u2212 ID\u00b7RD.',
   };
   $('biasHint').textContent = hints[`${device}:${bias}`] || '';
   $('caseBadge').textContent = currentCaseId();
@@ -130,19 +130,19 @@ function renderEquationNote() {
   const isEmos = device === 'emos';
   const lines = [];
   if (isEmos) {
-    lines.push('ID = K (VGS \u0e42\u0088\u2019 VT)\u0e22\u0e12  \u0e40\u0e19\u20ac\u0e40\u0e18\u0e01\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d VGS > VT (Saturation model)');
-    lines.push('Cutoff: VGS \u0e42\u0089\u0e04 VT \u0e42\u0087\u2019 ID = 0');
+    lines.push('ID = K (VGS \u2212 VT)\u00b2  \u0e40\u0e21\u0e37\u0e48\u0e2d VGS > VT (Saturation model)');
+    lines.push('Cutoff: VGS \u2264 VT \u21d2 ID = 0');
   } else {
-    lines.push('ID = IDSS (1 \u0e42\u0088\u2019 VGS/VP)\u0e22\u0e12  (Shockley)');
-    lines.push('\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082\u0e40\u0e19\u0083\u0e40\u0e18\u008a\u0e40\u0e19\u0089\u0e40\u0e18\u0087\u0e40\u0e18\u0e12\u0e40\u0e18\u0099: VP \u0e42\u0089\u0e04 VGS (\u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e18\u0e10\u0e40\u0e18\u009e\u0e40\u0e18\u0e14\u0e40\u0e18\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u201c\u0e40\u0e18\u0e12\u0e40\u0e18\u0082\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0088\u0e40\u0e18\u0e13\u0e40\u0e18\u0081\u0e40\u0e18\u0e11\u0e40\u0e18\u201d\u0e40\u0e18\u008a\u0e40\u0e18\u0099\u0e40\u0e18\u0e14\u0e40\u0e18\u201d\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e18\u0e40\u0e18\u009b\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u201c\u0e40\u0e19\u008c)');
+    lines.push('ID = IDSS (1 \u2212 VGS/VP)\u00b2  (Shockley)');
+    lines.push('\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19: VP \u2264 VGS (\u0e41\u0e25\u0e30\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e02\u0e49\u0e2d\u0e08\u0e33\u0e01\u0e31\u0e14\u0e0a\u0e19\u0e34\u0e14\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c)');
   }
   if (bias === 'fixed') lines.push('Fixed Bias: VGS = VGG (VS = 0)');
-  if (bias === 'self') lines.push('Self-Bias: VG\u0e42\u0089\u00880, VGS = \u0e42\u0088\u2019ID\u0e22\u0e17RS');
-  if (bias === 'divider') lines.push('Voltage Divider: VG = VDD\u0e22\u0e17R2/(R1+R2), VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS');
-  if (bias === 'feedback') lines.push('Drain Feedback: VG\u0e42\u0089\u0088VD, VGS = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17RD (RS=0)');
-  lines.push('VDS = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17(RD + RS),  VS = ID\u0e22\u0e17RS,  VD = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17RD');
-  if (isEmos) lines.push('Saturation check: VDS \u0e42\u0089\u0e05 VGS \u0e42\u0088\u2019 VT');
-  else lines.push('Saturation check: VDS \u0e42\u0089\u0e05 VGS \u0e42\u0088\u2019 VP');
+  if (bias === 'self') lines.push('Self-Bias: VG\u22480, VGS = \u2212ID\u00b7RS');
+  if (bias === 'divider') lines.push('Voltage Divider: VG = VDD\u00b7R2/(R1+R2), VGS = VG \u2212 ID\u00b7RS');
+  if (bias === 'feedback') lines.push('Drain Feedback: VG\u2248VD, VGS = VDD \u2212 ID\u00b7RD (RS=0)');
+  lines.push('VDS = VDD \u2212 ID\u00b7(RD + RS),  VS = ID\u00b7RS,  VD = VDD \u2212 ID\u00b7RD');
+  if (isEmos) lines.push('Saturation check: VDS \u2265 VGS \u2212 VT');
+  else lines.push('Saturation check: VDS \u2265 VGS \u2212 VP');
   $('equationList').innerHTML = '<ul>' + lines.map(l => `<li>${escapeHtml(l)}</li>`).join('') + '</ul>';
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -196,15 +196,15 @@ function readConfig() {
     kMaV2: convert(num('kval','K'), $('kUnit').value, K_TO_MA_V2, 'K'),
   };
 
-  if (cfg.vddV <= 0) throw new Error('VDD \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u0081\u0e40\u0e18\u0e07\u0e40\u0e19\u0088\u0e40\u0e18\u0e12 0 V');
-  if (cfg.rdK < 0 || cfg.rsK < 0 || cfg.r1K < 0 || cfg.r2K < 0 || cfg.rgK < 0) throw new Error('\u0e40\u0e18\u0084\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u2022\u0e40\u0e18\u0e11\u0e40\u0e18\u0e07\u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e18\u2014\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u2022\u0e40\u0e18\u0e14\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u009a');
-  if ((bias === 'divider') && (cfg.r1K + cfg.r2K) === 0) throw new Error('R1 + R2 \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u0081\u0e40\u0e18\u0e07\u0e40\u0e19\u0088\u0e40\u0e18\u0e12 0 \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a Voltage Divider');
+  if (cfg.vddV <= 0) throw new Error('VDD \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 0 V');
+  if (cfg.rdK < 0 || cfg.rsK < 0 || cfg.r1K < 0 || cfg.r2K < 0 || cfg.rgK < 0) throw new Error('\u0e04\u0e48\u0e32\u0e15\u0e31\u0e27\u0e15\u0e49\u0e32\u0e19\u0e17\u0e32\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e15\u0e34\u0e14\u0e25\u0e1a');
+  if ((bias === 'divider') && (cfg.r1K + cfg.r2K) === 0) throw new Error('R1 + R2 \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 0 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a Voltage Divider');
   if (device !== 'emos') {
-    if (cfg.idssMa <= 0) throw new Error('IDSS \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u0081\u0e40\u0e18\u0e07\u0e40\u0e19\u0088\u0e40\u0e18\u0e12 0 mA');
-    if (cfg.vpV >= 0) throw new Error('VP (VGS(off)) \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a N-channel JFET/d-MOSFET \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u0084\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0e05\u0e40\u0e18\u009a (VP < 0 V)');
+    if (cfg.idssMa <= 0) throw new Error('IDSS \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 0 mA');
+    if (cfg.vpV >= 0) throw new Error('VP (VGS(off)) \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a N-channel JFET/d-MOSFET \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e48\u0e32\u0e25\u0e1a (VP < 0 V)');
   } else {
-    if (cfg.vtV <= 0) throw new Error('VT \u0e40\u0e18\u0082\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087 e-MOSFET (N-channel) \u0e40\u0e18\u0084\u0e40\u0e18\u0e07\u0e40\u0e18\u0e03\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u0081\u0e40\u0e18\u0e07\u0e40\u0e19\u0088\u0e40\u0e18\u0e12 0 V');
-    if (cfg.kMaV2 <= 0) throw new Error('K \u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u0081\u0e40\u0e18\u0e07\u0e40\u0e19\u0088\u0e40\u0e18\u0e12 0 (mA/V\u0e22\u0e12)');
+    if (cfg.vtV <= 0) throw new Error('VT \u0e02\u0e2d\u0e07 e-MOSFET (N-channel) \u0e04\u0e27\u0e23\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 0 V');
+    if (cfg.kMaV2 <= 0) throw new Error('K \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32 0 (mA/V\u00b2)');
   }
   return cfg;
 }
@@ -224,18 +224,18 @@ function solve(cfg) {
   if (bias === 'fixed') {
     vgV = cfg.vggV;
     vsV = 0; // source grounded
-    steps.push(`Fixed Bias: VGS = VGG = ${fmt(vgV,4)} V (Source \u0e40\u0e18\u0e05\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e07\u0e40\u0e18\u201d\u0e40\u0e19\u008c, VS=0)`);
+    steps.push(`Fixed Bias: VGS = VGG = ${fmt(vgV,4)} V (Source \u0e25\u0e07\u0e01\u0e23\u0e32\u0e27\u0e14\u0e4c, VS=0)`);
   } else if (bias === 'self') {
     vgV = 0; // gate returned to ground via RG
-    steps.push(`Self-Bias: VG \u0e42\u0089\u0088 0 V (\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 RG, I_G\u0e42\u0089\u00880) \u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e18\u0e10 VGS = VG \u0e42\u0088\u2019 VS = \u0e42\u0088\u2019ID\u0e22\u0e17RS`);
+    steps.push(`Self-Bias: VG \u2248 0 V (\u0e1c\u0e48\u0e32\u0e19 RG, I_G\u22480) \u0e41\u0e25\u0e30 VGS = VG \u2212 VS = \u2212ID\u00b7RS`);
   } else if (bias === 'divider') {
     vgV = cfg.vddV * (cfg.r2K / (cfg.r1K + cfg.r2K));
-    steps.push(`Voltage Divider: VG = VDD\u0e22\u0e17R2/(R1+R2) = ${fmt(cfg.vddV,4)}\u0e22\u0e17${fmt(cfg.r2K,4)}/(${fmt(cfg.r1K,4)}+${fmt(cfg.r2K,4)}) = ${fmt(vgV,4)} V`);
+    steps.push(`Voltage Divider: VG = VDD\u00b7R2/(R1+R2) = ${fmt(cfg.vddV,4)}\u00b7${fmt(cfg.r2K,4)}/(${fmt(cfg.r1K,4)}+${fmt(cfg.r2K,4)}) = ${fmt(vgV,4)} V`);
   } else if (bias === 'feedback') {
-    // VG = VD (IG\u0e42\u0089\u00880), VS=0
+    // VG = VD (IG\u22480), VS=0
     vsV = 0;
-    steps.push(`Drain Feedback (source grounded): IG\u0e42\u0089\u00880 \u0e42\u0087\u2019 \u0e40\u0e19\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0087\u0e40\u0e18\u201d\u0e40\u0e18\u0e11\u0e40\u0e18\u0099\u0e40\u0e18\u2022\u0e40\u0e18\u0081\u0e40\u0e18\u0084\u0e40\u0e18\u0e03\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e01 RG ~ 0, VG \u0e42\u0089\u0088 VD`);
-    steps.push(`\u0e40\u0e18\u0084\u0e40\u0e18\u0e07\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e11\u0e40\u0e18\u0e01\u0e40\u0e18\u009e\u0e40\u0e18\u0e11\u0e40\u0e18\u0099\u0e40\u0e18\u0098\u0e40\u0e19\u008c: VGS = VD = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17RD`);
+    steps.push(`Drain Feedback (source grounded): IG\u22480 \u21d2 \u0e41\u0e23\u0e07\u0e14\u0e31\u0e19\u0e15\u0e01\u0e04\u0e23\u0e48\u0e2d\u0e21 RG ~ 0, VG \u2248 VD`);
+    steps.push(`\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e19\u0e18\u0e4c: VGS = VD = VDD \u2212 ID\u00b7RD`);
   }
 
   if (device === 'emos') {
@@ -245,12 +245,12 @@ function solve(cfg) {
       vgsqV = vgV;
       if (vgsqV <= vtV) {
         idqMa = 0; region = 'Cutoff';
-        warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V \u0e42\u0089\u0e04 VT = ${fmt(vtV,3)} V \u0e40\u0e18\u0088\u0e40\u0e18\u0e16\u0e40\u0e18\u0087 IDQ = 0 mA`);
+        warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V \u2264 VT = ${fmt(vtV,3)} V \u0e08\u0e36\u0e07 IDQ = 0 mA`);
         statusKind = 'warn'; valid = false;
       } else {
         idqMa = kMaV2 * Math.pow(vgsqV - vtV, 2);
         region = 'On (Square-law)';
-        steps.push(`e-MOSFET: ID = K(VGS\u0e42\u0088\u2019VT)\u0e22\u0e12 = ${fmt(kMaV2,4)}\u0e22\u0e17(${fmt(vgsqV,4)}\u0e42\u0088\u2019${fmt(vtV,4)})\u0e22\u0e12 = ${fmt(idqMa,4)} mA`);
+        steps.push(`e-MOSFET: ID = K(VGS\u2212VT)\u00b2 = ${fmt(kMaV2,4)}\u00b7(${fmt(vgsqV,4)}\u2212${fmt(vtV,4)})\u00b2 = ${fmt(idqMa,4)} mA`);
       }
       vsV = idqMa * rsK;
       vdV = vddV - idqMa * rdK;
@@ -259,7 +259,7 @@ function solve(cfg) {
       const B = vgV - vtV; // VG - VT
       if (B <= 0) {
         idqMa = 0; vgsqV = vgV; region = 'Cutoff';
-        warnings.push(`Cutoff: VG = ${fmt(vgV,3)} V \u0e42\u0089\u0e04 VT = ${fmt(vtV,3)} V (\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e01\u0e40\u0e18\u0e15\u0e40\u0e19\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0087\u0e40\u0e18\u201d\u0e40\u0e18\u0e11\u0e40\u0e18\u0099\u0e40\u0e19\u20ac\u0e40\u0e18\u0081\u0e40\u0e18\u0e14\u0e40\u0e18\u0099 threshold)`);
+        warnings.push(`Cutoff: VG = ${fmt(vgV,3)} V \u2264 VT = ${fmt(vtV,3)} V (\u0e44\u0e21\u0e48\u0e21\u0e35\u0e41\u0e23\u0e07\u0e14\u0e31\u0e19\u0e40\u0e01\u0e34\u0e19 threshold)`);
         statusKind = 'warn'; valid = false;
       } else {
         // K*RS^2*ID^2 - (2*K*B*RS + 1)*ID + K*B^2 = 0
@@ -267,15 +267,15 @@ function solve(cfg) {
         const b = -(2 * kMaV2 * B * rsK + 1);
         const c = kMaV2 * B * B;
         const roots = solveQuadratic(a,b,c);
-        steps.push(`\u0e40\u0e19\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0099 VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS \u0e40\u0e19\u0083\u0e40\u0e18\u0099 ID = K(VGS\u0e42\u0088\u2019VT)\u0e22\u0e12 \u0e42\u0086\u2019 \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e01\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u0081\u0e40\u0e18\u0e13\u0e40\u0e18\u0e05\u0e40\u0e18\u0e11\u0e40\u0e18\u0087\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087: a\u0e22\u0e17ID\u0e22\u0e12 + b\u0e22\u0e17ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; \u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`\u0e41\u0e17\u0e19 VGS = VG \u2212 ID\u00b7RS \u0e43\u0e19 ID = K(VGS\u2212VT)\u00b2 \u2192 \u0e2a\u0e21\u0e01\u0e32\u0e23\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2a\u0e2d\u0e07: a\u00b7ID\u00b2 + b\u00b7ID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; \u0e23\u0e32\u0e01 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = vgV - id * rsK;
           return id >= -1e-9 && vgs > vtV - 1e-9 && vgs <= vddV + 1e-6;
         }).map(id => Math.max(0,id));
         if (validRoots.length === 0) {
           idqMa = 0; vgsqV = vgV; region = 'No physical root';
-          warnings.push('\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009e\u0e40\u0e18\u009a\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u2014\u0e40\u0e18\u0e12\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e02\u0e40\u0e18\u00a0\u0e40\u0e18\u0e12\u0e40\u0e18\u009e (\u0e40\u0e18\u2022\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089 VGS > VT \u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e18\u0e10 ID \u0e42\u0089\u0e05 0) \u0e42\u20ac\u201d \u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088\u0e40\u0e18\u0084\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u009e\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e14\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e03\u0e40\u0e19\u008c/\u0e40\u0e19\u0082\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e05');
+          warnings.push('\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e (\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49 VGS > VT \u0e41\u0e25\u0e30 ID \u2265 0) \u2014 \u0e15\u0e23\u0e27\u0e08\u0e04\u0e48\u0e32\u0e1e\u0e32\u0e23\u0e32\u0e21\u0e34\u0e40\u0e15\u0e2d\u0e23\u0e4c/\u0e42\u0e21\u0e40\u0e14\u0e25');
           statusKind = 'error'; valid = false;
         } else {
           idqMa = pickRoot(validRoots, (r) => {
@@ -283,8 +283,8 @@ function solve(cfg) {
             return (vgs > vtV + 1e-9) ? 0 : 1; // prefer on-state
           });
           vgsqV = vgV - idqMa * rsK;
-          if (vgsqV <= vtV + 1e-9) { idqMa = 0; region='Cutoff'; warnings.push(`\u0e40\u0e18\u009c\u0e40\u0e18\u0e05\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e19\u0083\u0e40\u0e18\u0e0b\u0e40\u0e19\u0089 VGS \u0e42\u0089\u0e04 VT (${fmt(vgsqV,3)} V) \u0e42\u0086\u2019 Cutoff`); statusKind='warn'; valid=false; }
-          else { region = 'On (Square-law)'; steps.push(`\u0e40\u0e19\u20ac\u0e40\u0e18\u0e05\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089: IDQ = ${fmt(idqMa,6)} mA \u0e42\u0086\u2019 VGSQ = VG \u0e42\u0088\u2019 IDQ\u0e22\u0e17RS = ${fmt(vgsqV,6)} V`); }
+          if (vgsqV <= vtV + 1e-9) { idqMa = 0; region='Cutoff'; warnings.push(`\u0e1c\u0e25\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e43\u0e2b\u0e49 VGS \u2264 VT (${fmt(vgsqV,3)} V) \u2192 Cutoff`); statusKind='warn'; valid=false; }
+          else { region = 'On (Square-law)'; steps.push(`\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49: IDQ = ${fmt(idqMa,6)} mA \u2192 VGSQ = VG \u2212 IDQ\u00b7RS = ${fmt(vgsqV,6)} V`); }
         }
       }
       vsV = idqMa * rsK; vdV = vddV - idqMa * rdK; vdsqV = vdV - vsV;
@@ -293,39 +293,39 @@ function solve(cfg) {
       const D = vddV - vtV;
       if (D <= 0) {
         idqMa = 0; vgsqV = vddV; region = 'Cutoff';
-        warnings.push(`VDD \u0e42\u0089\u0e04 VT \u0e40\u0e18\u2014\u0e40\u0e18\u0e13\u0e40\u0e19\u0083\u0e40\u0e18\u0e0b\u0e40\u0e19\u0089\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u2013\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e18\u0e14\u0e40\u0e18\u201d\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e18\u0e40\u0e18\u009b\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u201c\u0e40\u0e19\u008c\u0e40\u0e19\u0083\u0e40\u0e18\u0099\u0e40\u0e19\u0081\u0e40\u0e18\u009a\u0e40\u0e18\u009a\u0e40\u0e18\u0088\u0e40\u0e18\u0e13\u0e40\u0e18\u0e05\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089`);
+        warnings.push(`VDD \u2264 VT \u0e17\u0e33\u0e43\u0e2b\u0e49\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e1b\u0e34\u0e14\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e43\u0e19\u0e41\u0e1a\u0e1a\u0e08\u0e33\u0e25\u0e2d\u0e07\u0e19\u0e35\u0e49`);
         statusKind='warn'; valid=false;
       } else {
         const a = kMaV2 * rdK * rdK;
         const b = -(2 * kMaV2 * D * rdK + 1);
         const c = kMaV2 * D * D;
         const roots = solveQuadratic(a,b,c);
-        steps.push(`\u0e40\u0e19\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0099 VGS = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17RD \u0e40\u0e19\u0083\u0e40\u0e18\u0099 ID = K(VGS\u0e42\u0088\u2019VT)\u0e22\u0e12 \u0e42\u0086\u2019 a\u0e22\u0e17ID\u0e22\u0e12 + b\u0e22\u0e17ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; \u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`\u0e41\u0e17\u0e19 VGS = VDD \u2212 ID\u00b7RD \u0e43\u0e19 ID = K(VGS\u2212VT)\u00b2 \u2192 a\u00b7ID\u00b2 + b\u00b7ID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; \u0e23\u0e32\u0e01 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = vddV - id * rdK; return id >= -1e-9 && vgs > vtV - 1e-9 && vgs <= vddV + 1e-6;
         }).map(id=>Math.max(0,id));
         if (validRoots.length === 0) {
           idqMa=0; vgsqV=vddV; region='No physical root';
-          warnings.push('\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009e\u0e40\u0e18\u009a\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u2014\u0e40\u0e18\u0e12\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e02\u0e40\u0e18\u00a0\u0e40\u0e18\u0e12\u0e40\u0e18\u009e\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a Drain Feedback'); statusKind='error'; valid=false;
+          warnings.push('\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a Drain Feedback'); statusKind='error'; valid=false;
         } else {
           idqMa = pickRoot(validRoots, (r)=> ((vddV - r*rdK) > vtV + 1e-9 ? 0 : 1));
           vgsqV = vddV - idqMa * rdK;
           vgV = vgsqV; vdV = vgsqV; vsV = 0; vdsqV = vdV - vsV;
-          if (vgsqV <= vtV + 1e-9) { idqMa=0; region='Cutoff'; warnings.push(`VGS \u0e42\u0089\u0e04 VT \u0e42\u0086\u2019 Cutoff`); statusKind='warn'; valid=false; }
-          else { region='On (Square-law)'; steps.push(`\u0e40\u0e19\u20ac\u0e40\u0e18\u0e05\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089: IDQ=${fmt(idqMa,6)} mA \u0e42\u0086\u2019 VGSQ=VD=${fmt(vgsqV,6)} V`); }
+          if (vgsqV <= vtV + 1e-9) { idqMa=0; region='Cutoff'; warnings.push(`VGS \u2264 VT \u2192 Cutoff`); statusKind='warn'; valid=false; }
+          else { region='On (Square-law)'; steps.push(`\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49: IDQ=${fmt(idqMa,6)} mA \u2192 VGSQ=VD=${fmt(vgsqV,6)} V`); }
         }
       }
       if (bias==='feedback') { vsV = 0; vdV = vddV - idqMa*rdK; vgsqV = Number.isFinite(vgsqV)?vgsqV:vdV; vgV = vgsqV; vdsqV = vdV - vsV; }
     } else {
-      throw new Error('Bias \u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e03\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a e-MOSFET \u0e40\u0e19\u0083\u0e40\u0e18\u0099 Lab \u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089');
+      throw new Error('Bias \u0e19\u0e35\u0e49\u0e44\u0e21\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a e-MOSFET \u0e43\u0e19 Lab \u0e19\u0e35\u0e49');
     }
 
     const vdsSat = vgsqV - vtV;
     const satOk = (idqMa > 1e-9) ? (vdsqV >= vdsSat - 1e-9 && vdsqV >= -1e-9) : false;
     if (idqMa > 1e-9) {
-      steps.push(`\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088 Saturation (ideal): VDSQ = ${fmt(vdsqV,4)} V, VGSQ\u0e42\u0088\u2019VT = ${fmt(vdsSat,4)} V \u0e42\u0086\u2019 ${satOk ? '\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 (VDS \u0e42\u0089\u0e05 VGS\u0e42\u0088\u2019VT)' : '\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099'}`);
-      if (!satOk) { warnings.push(`Operating region \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082 saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ\u0e42\u0088\u2019VT (${fmt(vdsSat,3)} V) \u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d VDSQ \u0e40\u0e18\u2022\u0e40\u0e18\u0e14\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u009a`); statusKind='warn'; valid=false; region += ' / \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 Saturation'; }
+      steps.push(`\u0e15\u0e23\u0e27\u0e08 Saturation (ideal): VDSQ = ${fmt(vdsqV,4)} V, VGSQ\u2212VT = ${fmt(vdsSat,4)} V \u2192 ${satOk ? '\u0e1c\u0e48\u0e32\u0e19 (VDS \u2265 VGS\u2212VT)' : '\u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19'}`);
+      if (!satOk) { warnings.push(`Operating region \u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02 saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ\u2212VT (${fmt(vdsSat,3)} V) \u0e2b\u0e23\u0e37\u0e2d VDSQ \u0e15\u0e34\u0e14\u0e25\u0e1a`); statusKind='warn'; valid=false; region += ' / \u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19 Saturation'; }
       else { region += ' / Saturation OK'; }
     }
     return finalize(cfg, { idqMa, vgsqV, vdsqV, vgV, vsV, vdV, vdsSat, satOk, region, warnings, steps, statusKind, validModel: valid });
@@ -337,26 +337,26 @@ function solve(cfg) {
       vgsqV = vgV;
       const idRes = shockleyId(vgsqV, idssMa, vpV);
       idqMa = idRes.id;
-      if (vgsqV < vpV - 1e-9) { region = 'Cutoff (VGS < VP)'; warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V < VP = ${fmt(vpV,3)} V \u0e42\u0086\u2019 IDQ = 0 mA`); statusKind='warn'; valid=false; }
+      if (vgsqV < vpV - 1e-9) { region = 'Cutoff (VGS < VP)'; warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V < VP = ${fmt(vpV,3)} V \u2192 IDQ = 0 mA`); statusKind='warn'; valid=false; }
       else { region = 'Shockley region'; }
-      if (device === 'jfet' && vgsqV > 1e-9) { warnings.push(`\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099: JFET N-channel \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0084\u0e40\u0e18\u0e07\u0e40\u0e18\u0e03\u0e40\u0e19\u0084\u0e40\u0e18\u009a\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e11\u0e40\u0e18\u0e0a VGS \u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e18\u009a\u0e40\u0e18\u0e07\u0e40\u0e18\u0081 (VGS=${fmt(vgsqV,3)} V) \u0e40\u0e19\u20ac\u0e40\u0e18\u009e\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e10 gate-source junction \u0e40\u0e18\u0088\u0e40\u0e18\u0e10 forward bias \u0e42\u20ac\u201d \u0e40\u0e18\u009c\u0e40\u0e18\u0e05\u0e40\u0e18\u0e05\u0e40\u0e18\u0e11\u0e40\u0e18\u009e\u0e40\u0e18\u0098\u0e40\u0e19\u008c\u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e02\u0e40\u0e18\u0e19\u0e40\u0e19\u0088\u0e40\u0e18\u0099\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e19\u0081\u0e40\u0e18\u009a\u0e40\u0e18\u009a\u0e40\u0e18\u0088\u0e40\u0e18\u0e13\u0e40\u0e18\u0e05\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087 Shockley \u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u0083\u0e40\u0e18\u008a\u0e40\u0e19\u0089`); statusKind='warn'; valid=false; }
-      if (device === 'dmos' && vgsqV > 1e-9) { steps.push(`d-MOSFET \u0e40\u0e18\u2014\u0e40\u0e18\u0e13\u0e40\u0e18\u0087\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088 VGS \u0e40\u0e18\u009a\u0e40\u0e18\u0e07\u0e40\u0e18\u0081\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089 (depletion-mode device): \u0e40\u0e19\u0083\u0e40\u0e18\u008a\u0e40\u0e19\u0089 Shockley \u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e14\u0e40\u0e18\u0e01\u0e40\u0e19\u0083\u0e40\u0e18\u0099\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u009b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e10\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u201c`); }
-      steps.push(`Shockley: ID = IDSS(1\u0e42\u0088\u2019VGS/VP)\u0e22\u0e12 = ${fmt(idssMa,4)}\u0e22\u0e17(1\u0e42\u0088\u2019(${fmt(vgsqV,4)})/(${fmt(vpV,4)}))\u0e22\u0e12 = ${fmt(idqMa,4)} mA`);
+      if (device === 'jfet' && vgsqV > 1e-9) { warnings.push(`\u0e40\u0e15\u0e37\u0e2d\u0e19: JFET N-channel \u0e44\u0e21\u0e48\u0e04\u0e27\u0e23\u0e44\u0e1a\u0e2d\u0e31\u0e2a VGS \u0e40\u0e1b\u0e47\u0e19\u0e1a\u0e27\u0e01 (VGS=${fmt(vgsqV,3)} V) \u0e40\u0e1e\u0e23\u0e32\u0e30 gate-source junction \u0e08\u0e30 forward bias \u2014 \u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c\u0e19\u0e35\u0e49\u0e2d\u0e22\u0e39\u0e48\u0e19\u0e2d\u0e01\u0e41\u0e1a\u0e1a\u0e08\u0e33\u0e25\u0e2d\u0e07 Shockley \u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49`); statusKind='warn'; valid=false; }
+      if (device === 'dmos' && vgsqV > 1e-9) { steps.push(`d-MOSFET \u0e17\u0e33\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48 VGS \u0e1a\u0e27\u0e01\u0e44\u0e14\u0e49 (depletion-mode device): \u0e43\u0e0a\u0e49 Shockley \u0e40\u0e14\u0e34\u0e21\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13`); }
+      steps.push(`Shockley: ID = IDSS(1\u2212VGS/VP)\u00b2 = ${fmt(idssMa,4)}\u00b7(1\u2212(${fmt(vgsqV,4)})/(${fmt(vpV,4)}))\u00b2 = ${fmt(idqMa,4)} mA`);
       vsV = idqMa * rsK; vdV = vddV - idqMa * rdK; vdsqV = vdV - vsV;
     } else if (bias === 'self' || bias === 'divider') {
       const A = vgV; // VG (0 for self)
       if (Math.abs(rsK) < 1e-12) {
         vgsqV = A;
         idqMa = shockleyId(vgsqV, idssMa, vpV).id;
-        steps.push(`RS = 0 \u0e42\u0086\u2019 \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e01\u0e40\u0e18\u0e15 feedback \u0e40\u0e18\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0081 source: VGS = VG = ${fmt(vgsqV,4)} V, IDQ = ${fmt(idqMa,4)} mA`);
+        steps.push(`RS = 0 \u2192 \u0e44\u0e21\u0e48\u0e21\u0e35 feedback \u0e08\u0e32\u0e01 source: VGS = VG = ${fmt(vgsqV,4)} V, IDQ = ${fmt(idqMa,4)} mA`);
       } else {
         const ratio = rsK / vpV;
         const a = idssMa * ratio * ratio;
         const bq = (2 * idssMa * ratio * (1 - A / vpV)) - 1;
         const c = idssMa * Math.pow(1 - A / vpV, 2);
         const roots = solveQuadratic(a, bq, c);
-        steps.push(`\u0e40\u0e19\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0099 VGS = VG \u0e42\u0088\u2019 ID\u0e22\u0e17RS \u0e40\u0e19\u0083\u0e40\u0e18\u0099\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e01\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03 Shockley \u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e01\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u0081\u0e40\u0e18\u0e13\u0e40\u0e18\u0e05\u0e40\u0e18\u0e11\u0e40\u0e18\u0087\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087: a\u0e22\u0e17ID\u0e22\u0e12 + b\u0e22\u0e17ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(bq,6)}, c=${fmt(c,6)}; \u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`\u0e41\u0e17\u0e19 VGS = VG \u2212 ID\u00b7RS \u0e43\u0e19\u0e2a\u0e21\u0e01\u0e32\u0e23 Shockley \u0e44\u0e14\u0e49\u0e2a\u0e21\u0e01\u0e32\u0e23\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2a\u0e2d\u0e07: a\u00b7ID\u00b2 + b\u00b7ID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(bq,6)}, c=${fmt(c,6)}; \u0e23\u0e32\u0e01 ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = A - id * rsK;
           const vgsMax = (device === 'dmos') ? (vddV + 1) : 1e-6; // JFET should be <=0
@@ -365,10 +365,10 @@ function solve(cfg) {
         if (validRoots.length === 0) {
           const vgsAtZero = A;
           if (vgsAtZero <= vpV) {
-            idqMa = 0; vgsqV = vgsAtZero; region='Cutoff'; warnings.push(`Cutoff: VGS \u0e40\u0e18\u009b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e10\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u201c ${fmt(vgsqV,3)} V \u0e42\u0089\u0e04 VP`); statusKind='warn'; valid=false;
+            idqMa = 0; vgsqV = vgsAtZero; region='Cutoff'; warnings.push(`Cutoff: VGS \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 ${fmt(vgsqV,3)} V \u2264 VP`); statusKind='warn'; valid=false;
           } else {
             idqMa = NaN; vgsqV = NaN; region='No physical root';
-            warnings.push('\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009e\u0e40\u0e18\u009a\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u2014\u0e40\u0e18\u0e12\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e02\u0e40\u0e18\u00a0\u0e40\u0e18\u0e12\u0e40\u0e18\u009e\u0e40\u0e19\u0083\u0e40\u0e18\u0099\u0e40\u0e18\u008a\u0e40\u0e19\u0088\u0e40\u0e18\u0e07\u0e40\u0e18\u0087 VP \u0e42\u0089\u0e04 VGS \u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e18\u0e10 0 \u0e42\u0089\u0e04 ID \u0e42\u0089\u0e04 IDSS');
+            warnings.push('\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07 VP \u2264 VGS \u0e41\u0e25\u0e30 0 \u2264 ID \u2264 IDSS');
             statusKind='error'; valid=false;
           }
         } else {
@@ -381,24 +381,24 @@ function solve(cfg) {
           vgsqV = A - idqMa * rsK;
           if (vgsqV < vpV && vgsqV > vpV-1e-6) vgsqV = vpV;
           region = 'Shockley region';
-          steps.push(`\u0e40\u0e19\u20ac\u0e40\u0e18\u0e05\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0081\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u009b\u0e40\u0e19\u0087\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u009b\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089: IDQ = ${fmt(idqMa,6)} mA \u0e42\u0086\u2019 VGSQ = VG \u0e42\u0088\u2019 IDQ\u0e22\u0e17RS = ${fmt(vgsqV,6)} V`);
+          steps.push(`\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49: IDQ = ${fmt(idqMa,6)} mA \u2192 VGSQ = VG \u2212 IDQ\u00b7RS = ${fmt(vgsqV,6)} V`);
         }
       }
       vsV = (Number.isFinite(idqMa)?idqMa:0) * rsK;
       vdV = vddV - (Number.isFinite(idqMa)?idqMa:0) * rdK;
       vdsqV = vdV - vsV;
-      if (device==='jfet' && Number.isFinite(vgsqV) && vgsqV > 1e-9) { warnings.push(`\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099: JFET \u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089 VGS > 0 V (${fmt(vgsqV,3)} V) \u0e40\u0e18\u008b\u0e40\u0e18\u0e16\u0e40\u0e19\u0088\u0e40\u0e18\u0087\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009b\u0e40\u0e18\u0081\u0e40\u0e18\u2022\u0e40\u0e18\u0e14\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a gate junction \u0e40\u0e18\u0082\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087 JFET`); statusKind='warn'; valid=false; }
+      if (device==='jfet' && Number.isFinite(vgsqV) && vgsqV > 1e-9) { warnings.push(`\u0e40\u0e15\u0e37\u0e2d\u0e19: JFET \u0e44\u0e14\u0e49 VGS > 0 V (${fmt(vgsqV,3)} V) \u0e0b\u0e36\u0e48\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e01\u0e15\u0e34\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a gate junction \u0e02\u0e2d\u0e07 JFET`); statusKind='warn'; valid=false; }
     } else {
-      throw new Error('Bias \u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e03\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e11\u0e40\u0e18\u009a\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e18\u0e40\u0e18\u009b\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u201c\u0e40\u0e19\u008c\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u20ac\u0e40\u0e18\u0e05\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081');
+      throw new Error('Bias \u0e19\u0e35\u0e49\u0e44\u0e21\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e17\u0e35\u0e48\u0e40\u0e25\u0e37\u0e2d\u0e01');
     }
 
     const vdsSat = Number.isFinite(vgsqV) ? (vgsqV - vpV) : NaN;
     const satOk = (Number.isFinite(idqMa) && idqMa > 1e-9 && Number.isFinite(vgsqV)) ? (vdsqV >= vdsSat - 1e-9 && vdsqV >= -1e-9) : false;
     if (Number.isFinite(idqMa) && idqMa > 1e-9 && Number.isFinite(vgsqV) && vgsqV >= vpV - 1e-9) {
-      steps.push(`\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088 Saturation: VDSQ = ${fmt(vdsqV,4)} V, VGSQ\u0e42\u0088\u2019VP = ${fmt(vdsSat,4)} V \u0e42\u0086\u2019 ${satOk ? '\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 (VDS \u0e42\u0089\u0e05 VGS\u0e42\u0088\u2019VP)' : '\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099'}`);
+      steps.push(`\u0e15\u0e23\u0e27\u0e08 Saturation: VDSQ = ${fmt(vdsqV,4)} V, VGSQ\u2212VP = ${fmt(vdsSat,4)} V \u2192 ${satOk ? '\u0e1c\u0e48\u0e32\u0e19 (VDS \u2265 VGS\u2212VP)' : '\u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19'}`);
       if (!satOk) {
-        warnings.push(`Operating region \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082 saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ\u0e42\u0088\u2019VP (${fmt(vdsSat,3)} V) \u0e40\u0e18\u0e0b\u0e40\u0e18\u0e03\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d VDSQ \u0e40\u0e18\u2022\u0e40\u0e18\u0e14\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u009a \u0e42\u20ac\u201d \u0e40\u0e19\u0082\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e05 Shockley (saturation) \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0084\u0e40\u0e18\u0e03\u0e40\u0e18\u0e0d\u0e40\u0e18\u009a\u0e40\u0e18\u0084\u0e40\u0e18\u0e05\u0e40\u0e18\u0e18\u0e40\u0e18\u0e01\u0e40\u0e18\u0088\u0e40\u0e18\u0e18\u0e40\u0e18\u201d\u0e40\u0e18\u0099\u0e40\u0e18\u0e15\u0e40\u0e19\u0089`);
-        statusKind = 'warn'; valid = false; region += ' / \u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099 Saturation';
+        warnings.push(`Operating region \u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02 saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ\u2212VP (${fmt(vdsSat,3)} V) \u0e2b\u0e23\u0e37\u0e2d VDSQ \u0e15\u0e34\u0e14\u0e25\u0e1a \u2014 \u0e42\u0e21\u0e40\u0e14\u0e25 Shockley (saturation) \u0e44\u0e21\u0e48\u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e25\u0e38\u0e21\u0e08\u0e38\u0e14\u0e19\u0e35\u0e49`);
+        statusKind = 'warn'; valid = false; region += ' / \u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19 Saturation';
       } else {
         region += ' / Saturation OK';
       }
@@ -443,8 +443,8 @@ function finalize(cfg, r) {
     else if (cfg.bias === 'divider') r.vgV = cfg.vddV * (cfg.r2K/(cfg.r1K+cfg.r2K));
     else if (cfg.bias === 'feedback') r.vgV = r.vdV;
   }
-  r.steps.push(`Node voltages: VG=${fmt(r.vgV,4)} V, VS=ID\u0e22\u0e17RS=${fmt(r.vsV,4)} V, VD=VDD\u0e42\u0088\u2019ID\u0e22\u0e17RD=${fmt(r.vdV,4)} V`);
-  r.steps.push(`VDSQ = VD\u0e42\u0088\u2019VS = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17(RD+RS) = ${fmt(r.vdsqV,4)} V`);
+  r.steps.push(`Node voltages: VG=${fmt(r.vgV,4)} V, VS=ID\u00b7RS=${fmt(r.vsV,4)} V, VD=VDD\u2212ID\u00b7RD=${fmt(r.vdV,4)} V`);
+  r.steps.push(`VDSQ = VD\u2212VS = VDD \u2212 ID\u00b7(RD+RS) = ${fmt(r.vdsqV,4)} V`);
   return r;
 }
 
@@ -649,7 +649,7 @@ function drawTransferChart(cfg, result) {
     ],
     point
   });
-  $('chartMetaA').textContent = `${deviceLabel(cfg.device)} \u0e22\u0e17 ${biasLabel(cfg.bias)} \u0e22\u0e17 ${cfg.caseId}`;
+  $('chartMetaA').textContent = `${deviceLabel(cfg.device)} \u00b7 ${biasLabel(cfg.bias)} \u00b7 ${cfg.caseId}`;
 }
 
 function drawLoadLineChart(cfg, result) {
@@ -693,7 +693,7 @@ function drawLoadLineChart(cfg, result) {
     ],
     point
   });
-  $('chartMetaB').textContent = `Load line: VDS = VDD \u0e42\u0088\u2019 ID\u0e22\u0e17(RD+RS) = ${fmt(vdd,2)} \u0e42\u0088\u2019 ID\u0e22\u0e17(${fmt(rSum,3)} k\u0e2e\u0e09)`;
+  $('chartMetaB').textContent = `Load line: VDS = VDD \u2212 ID\u00b7(RD+RS) = ${fmt(vdd,2)} \u2212 ID\u00b7(${fmt(rSum,3)} k\u03a9)`;
 }
 
 /* ------------------ schematic ------------------ */
@@ -724,17 +724,17 @@ function renderSchematic(cfg, result) {
 
   const resV = (x,y1,y2,label,val) => {
     const top=Math.min(y1,y2), bot=Math.max(y1,y2), mid=(top+bot)/2, h=30, w=14;
-    return `${line(x,top,x,mid-h/2)}<rect x="${x-w/2}" y="${mid-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(x,mid+h/2,x,bot)}${txt(x+12,mid-2,label,{w:'700'})}${txt(x+12,mid+12,`${val} k\u0e2e\u0e09`,{s:10,f:'#5b6f82'})}`;
+    return `${line(x,top,x,mid-h/2)}<rect x="${x-w/2}" y="${mid-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(x,mid+h/2,x,bot)}${txt(x+12,mid-2,label,{w:'700'})}${txt(x+12,mid+12,`${val} k\u03a9`,{s:10,f:'#5b6f82'})}`;
   };
   const resH = (x1,x2,y,label,val) => {
     const l=Math.min(x1,x2), r=Math.max(x1,x2), mid=(l+r)/2, w=30, h=14;
-    return `${line(l,y,mid-w/2,y)}<rect x="${mid-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(mid+w/2,y,r,y)}${txt(mid,y-10,label,{w:'700',a:'middle'})}${txt(mid,y+24,`${val} k\u0e2e\u0e09`,{s:10,f:'#5b6f82',a:'middle'})}`;
+    return `${line(l,y,mid-w/2,y)}<rect x="${mid-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(mid+w/2,y,r,y)}${txt(mid,y-10,label,{w:'700',a:'middle'})}${txt(mid,y+24,`${val} k\u03a9`,{s:10,f:'#5b6f82',a:'middle'})}`;
   };
   const ground = (x,y) => `${line(x,y,x,y+10)}${line(x-14,y+10,x+14,y+10)}${line(x-9,y+16,x+9,y+16)}${line(x-4,y+22,x+4,y+22)}`;
   const vddRail = (x,y,label) => `${line(x,y+16,x,y)}${line(x-18,y,x+18,y)}${txt(x,y-8,label,{w:'700',a:'middle'})}`;
   const dcSource = (x,yTop,yBot,plusLabel) => {
     const mid=(yTop+yBot)/2;
-    return `${line(x,yTop,x,mid-16)}${line(x,mid-16,x,mid-8)}${line(x-18,mid-8,x+18,mid-8,'#223',2)}${line(x-10,mid+8,x+10,mid+8,'#223',2)}${line(x,mid+8,x,mid+16)}${line(x,mid+16,x,yBot)}${txt(x+14,mid-10,'+', {s:12,w:'700',f:'#444'})}${txt(x+14,mid+16,'\u0e42\u0088\u2019',{s:12,w:'700',f:'#444'})}${txt(x-22,mid+2,plusLabel,{s:11,w:'700',f:'#17344b',a:'end'})}`;
+    return `${line(x,yTop,x,mid-16)}${line(x,mid-16,x,mid-8)}${line(x-18,mid-8,x+18,mid-8,'#223',2)}${line(x-10,mid+8,x+10,mid+8,'#223',2)}${line(x,mid+8,x,mid+16)}${line(x,mid+16,x,yBot)}${txt(x+14,mid-10,'+', {s:12,w:'700',f:'#444'})}${txt(x+14,mid+16,'\u2212',{s:12,w:'700',f:'#444'})}${txt(x-22,mid+2,plusLabel,{s:11,w:'700',f:'#17344b',a:'end'})}`;
   };
 
   function fetSymbol(x,y) {
@@ -778,9 +778,9 @@ function renderSchematic(cfg, result) {
   }
 
   const fet = fetSymbol(tx,ty);
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="\u0e40\u0e18\u0e07\u0e40\u0e18\u0087\u0e40\u0e18\u0088\u0e40\u0e18\u0e03 ${cfg.caseId} ${devName} ${biasLabel(cfg.bias)}">
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="\u0e27\u0e07\u0e08\u0e23 ${cfg.caseId} ${devName} ${biasLabel(cfg.bias)}">
   <rect width="${W}" height="${H}" fill="#fbfdff" rx="8"/>
-  <text x="18" y="28" font-size="15" font-weight="700" fill="#103658">${cfg.caseId} \u0e22\u0e17 ${devName} \u0e22\u0e17 ${biasLabel(cfg.bias)}</text>`;
+  <text x="18" y="28" font-size="15" font-weight="700" fill="#103658">${cfg.caseId} \u00b7 ${devName} \u00b7 ${biasLabel(cfg.bias)}</text>`;
   svg += fet.svg;
 
   // VDD rail on top
@@ -803,7 +803,7 @@ function renderSchematic(cfg, result) {
   } else {
     svg += line(fet.sourceX, fet.sourceY, fet.sourceX, fet.sourceY+42);
     svg += ground(fet.sourceX, fet.sourceY+42);
-    if (isFixed) svg += txt(fet.sourceX+12, fet.sourceY+36, 'RS = 0 (source \u0e40\u0e18\u0e05\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e07\u0e40\u0e18\u201d\u0e40\u0e19\u008c)', {s:10,f:'#5b6f82'});
+    if (isFixed) svg += txt(fet.sourceX+12, fet.sourceY+36, 'RS = 0 (source \u0e25\u0e07\u0e01\u0e23\u0e32\u0e27\u0e14\u0e4c)', {s:10,f:'#5b6f82'});
   }
 
   // Gate side
@@ -829,7 +829,7 @@ function renderSchematic(cfg, result) {
     svg += line(bx-10, fet.gateY+6, bx+10, fet.gateY+6,'#223',2);
     svg += line(bx, fet.gateY+6, bx, battBot);
     svg += txt(bx-24, fet.gateY-14, '+', {s:13,w:'700',a:'middle'});
-    svg += txt(bx-24, fet.gateY+16, '\u0e42\u0088\u2019', {s:13,w:'700',a:'middle'});
+    svg += txt(bx-24, fet.gateY+16, '\u2212', {s:13,w:'700',a:'middle'});
     svg += txt(bx, battTop-8, `VGG=${vgg}V`, {s:11,w:'700',a:'middle'});
     svg += line(bx, battBot, bx, battBot+18);
     svg += ground(bx, battBot+18);
@@ -873,9 +873,9 @@ function renderSchematic(cfg, result) {
 
   // node voltage labels
   const q = result || {};
-  const vg = Number.isFinite(q.vgV)?fmt(q.vgV,3):'\u0e42\u20ac\u201d';
-  const vs = Number.isFinite(q.vsV)?fmt(q.vsV,3):'\u0e42\u20ac\u201d';
-  const vd = Number.isFinite(q.vdV)?fmt(q.vdV,3):'\u0e42\u20ac\u201d';
+  const vg = Number.isFinite(q.vgV)?fmt(q.vgV,3):'\u2014';
+  const vs = Number.isFinite(q.vsV)?fmt(q.vsV,3):'\u2014';
+  const vd = Number.isFinite(q.vdV)?fmt(q.vdV,3):'\u2014';
   svg += `<g font-size="11" fill="#7a4b00" font-family="Consolas, monospace">`;
   svg += txt(fet.gateX-8, fet.gateY+22, `VG=${vg}V`, {s:11,f:'#7a4b00',a:'end'});
   svg += txt(fet.drainX+42, fet.drainY-10, `VD=${vd}V`, {s:11,f:'#7a4b00'});
@@ -884,7 +884,7 @@ function renderSchematic(cfg, result) {
 
   svg += `</svg>`;
   $('schematicWrap').innerHTML = svg;
-  $('schematicMeta').textContent = `\u0e40\u0e18\u009e\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e14\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e03\u0e40\u0e19\u008c\u0e40\u0e18\u0e0b\u0e40\u0e18\u0e05\u0e40\u0e18\u0e11\u0e40\u0e18\u0081: VDD=${vdd}V, RD=${rd}k\u0e2e\u0e09${hasRs?`, RS=${rs}k\u0e2e\u0e09`:''}${isDivider?`, R1=${r1}k\u0e2e\u0e09, R2=${r2}k\u0e2e\u0e09`:''}${isFixed?`, VGG=${vgg}V`:''}${isFeedback?`, RG=${rg}k\u0e2e\u0e09 (DC open-approx)`:''}`;
+  $('schematicMeta').textContent = `\u0e1e\u0e32\u0e23\u0e32\u0e21\u0e34\u0e40\u0e15\u0e2d\u0e23\u0e4c\u0e2b\u0e25\u0e31\u0e01: VDD=${vdd}V, RD=${rd}k\u03a9${hasRs?`, RS=${rs}k\u03a9`:''}${isDivider?`, R1=${r1}k\u03a9, R2=${r2}k\u03a9`:''}${isFixed?`, VGG=${vgg}V`:''}${isFeedback?`, RG=${rg}k\u03a9 (DC open-approx)`:''}`;
 }
 
 /* ------------------ rendering & actions ------------------ */
@@ -899,12 +899,12 @@ function renderResult(cfg, result) {
   const ok = result.validModel && result.statusKind === 'valid';
   const kind = ok ? 'ok' : (result.statusKind === 'error' ? 'error' : 'warn');
   setNotice(
-    `${cfg.caseId} \u0e22\u0e17 ${deviceLabel(cfg.device)} \u0e22\u0e17 ${biasLabel(cfg.bias)} \u0e42\u20ac\u201d ${ok ? '\u0e40\u0e18\u0084\u0e40\u0e18\u0e13\u0e40\u0e18\u0099\u0e40\u0e18\u0e07\u0e40\u0e18\u201c\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e19\u20ac\u0e40\u0e18\u0e03\u0e40\u0e19\u0087\u0e40\u0e18\u0088 (\u0e40\u0e19\u0082\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088)' : '\u0e40\u0e18\u0084\u0e40\u0e18\u0e13\u0e40\u0e18\u0099\u0e40\u0e18\u0e07\u0e40\u0e18\u201c\u0e40\u0e19\u20ac\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e03\u0e40\u0e19\u0087\u0e40\u0e18\u0088 \u0e40\u0e19\u0081\u0e40\u0e18\u2022\u0e40\u0e19\u0088\u0e40\u0e18\u0e01\u0e40\u0e18\u0e15\u0e40\u0e18\u0084\u0e40\u0e18\u0e13\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099/\u0e40\u0e18\u0082\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0088\u0e40\u0e18\u0e13\u0e40\u0e18\u0081\u0e40\u0e18\u0e11\u0e40\u0e18\u201d\u0e40\u0e18\u0082\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u0082\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u201d\u0e40\u0e18\u0e05'}`,
+    `${cfg.caseId} \u00b7 ${deviceLabel(cfg.device)} \u00b7 ${biasLabel(cfg.bias)} \u2014 ${ok ? '\u0e04\u0e33\u0e19\u0e27\u0e13\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08 (\u0e42\u0e21\u0e40\u0e14\u0e25\u0e1c\u0e48\u0e32\u0e19\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02\u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08)' : '\u0e04\u0e33\u0e19\u0e27\u0e13\u0e40\u0e2a\u0e23\u0e47\u0e08 \u0e41\u0e15\u0e48\u0e21\u0e35\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19/\u0e02\u0e49\u0e2d\u0e08\u0e33\u0e01\u0e31\u0e14\u0e02\u0e2d\u0e07\u0e42\u0e21\u0e40\u0e14\u0e25'}`,
     kind
   );
 
   $('metaLine').hidden = false;
-  $('metaLine').textContent = `Input: VDD=${fmt(cfg.vddV,3)}V, RD=${fmt(cfg.rdK,3)}k\u0e2e\u0e09, RS=${fmt(cfg.rsK,3)}k\u0e2e\u0e09${cfg.bias==='divider'?`, R1=${fmt(cfg.r1K,3)}k\u0e2e\u0e09, R2=${fmt(cfg.r2K,3)}k\u0e2e\u0e09`:''}${cfg.bias==='fixed'?`, VGG=${fmt(cfg.vggV,3)}V`:''}${cfg.device!=='emos'?`, IDSS=${fmt(cfg.idssMa,3)}mA, VP=${fmt(cfg.vpV,3)}V`:`, VT=${fmt(cfg.vtV,3)}V, K=${fmt(cfg.kMaV2,3)}mA/V\u0e22\u0e12`}`;
+  $('metaLine').textContent = `Input: VDD=${fmt(cfg.vddV,3)}V, RD=${fmt(cfg.rdK,3)}k\u03a9, RS=${fmt(cfg.rsK,3)}k\u03a9${cfg.bias==='divider'?`, R1=${fmt(cfg.r1K,3)}k\u03a9, R2=${fmt(cfg.r2K,3)}k\u03a9`:''}${cfg.bias==='fixed'?`, VGG=${fmt(cfg.vggV,3)}V`:''}${cfg.device!=='emos'?`, IDSS=${fmt(cfg.idssMa,3)}mA, VP=${fmt(cfg.vpV,3)}V`:`, VT=${fmt(cfg.vtV,3)}V, K=${fmt(cfg.kMaV2,3)}mA/V\u00b2`}`;
 
   $('qGrid').hidden = false;
   $('nodeGrid').hidden = false;
@@ -915,12 +915,12 @@ function renderResult(cfg, result) {
   $('outVg').textContent = fmt(result.vgV,4);
   $('outVs').textContent = fmt(result.vsV,4);
   $('outVd').textContent = fmt(result.vdV,4);
-  $('outRegion').textContent = result.region || '\u0e42\u20ac\u201d';
-  $('outRegionHint').textContent = (cfg.device==='emos') ? '\u0e40\u0e18\u0e0d\u0e40\u0e19\u0089\u0e40\u0e18\u0e12\u0e40\u0e18\u0087\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e14\u0e40\u0e18\u0087 VDS \u0e42\u0089\u0e05 VGS\u0e42\u0088\u2019VT' : '\u0e40\u0e18\u0e0d\u0e40\u0e19\u0089\u0e40\u0e18\u0e12\u0e40\u0e18\u0087\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e14\u0e40\u0e18\u0087 VDS \u0e42\u0089\u0e05 VGS\u0e42\u0088\u2019VP';
+  $('outRegion').textContent = result.region || '\u2014';
+  $('outRegionHint').textContent = (cfg.device==='emos') ? '\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07 VDS \u2265 VGS\u2212VT' : '\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07 VDS \u2265 VGS\u2212VP';
 
   // saturation label
-  if (cfg.device === 'emos') { $('satLabel').textContent = 'VGS\u0e42\u0088\u2019VT'; $('satHint').textContent = '\u0e40\u0e19\u20ac\u0e40\u0e18\u0081\u0e40\u0e18\u201c\u0e40\u0e18\u2018\u0e40\u0e19\u008c saturation (ideal)'; }
-  else { $('satLabel').textContent = 'VGS\u0e42\u0088\u2019VP'; $('satHint').textContent = '\u0e40\u0e19\u20ac\u0e40\u0e18\u0081\u0e40\u0e18\u201c\u0e40\u0e18\u2018\u0e40\u0e19\u008c saturation (Shockley)'; }
+  if (cfg.device === 'emos') { $('satLabel').textContent = 'VGS\u2212VT'; $('satHint').textContent = '\u0e40\u0e01\u0e13\u0e11\u0e4c saturation (ideal)'; }
+  else { $('satLabel').textContent = 'VGS\u2212VP'; $('satHint').textContent = '\u0e40\u0e01\u0e13\u0e11\u0e4c saturation (Shockley)'; }
 
   // status panel
   const panel = $('statusPanel');
@@ -928,10 +928,10 @@ function renderResult(cfg, result) {
   panel.className = `status-panel ${kind}`;
   const badge = $('statusBadge');
   badge.className = `badge ${kind}`;
-  badge.textContent = ok ? 'MODEL VALID (\u0e40\u0e18\u2022\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088)' : (result.statusKind==='error' ? 'INVALID / NO PHYSICAL ROOT' : 'WARNING / \u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e0d\u0e40\u0e18\u009a\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082');
+  badge.textContent = ok ? 'MODEL VALID (\u0e15\u0e32\u0e21\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02\u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08)' : (result.statusKind==='error' ? 'INVALID / NO PHYSICAL ROOT' : 'WARNING / \u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02');
   const list = $('warningList');
   list.innerHTML = '';
-  const msgs = result.warnings && result.warnings.length ? result.warnings : ['\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e01\u0e40\u0e18\u0e15\u0e40\u0e18\u0084\u0e40\u0e18\u0e13\u0e40\u0e19\u20ac\u0e40\u0e18\u2022\u0e40\u0e18\u0e17\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099 \u0e42\u20ac\u201d \u0e40\u0e18\u0084\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e0d\u0e40\u0e18\u201d\u0e40\u0e18\u0084\u0e40\u0e18\u0e05\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e18\u0081\u0e40\u0e18\u0e11\u0e40\u0e18\u009a\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e01\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e18\u0e10\u0e40\u0e19\u20ac\u0e40\u0e18\u0087\u0e40\u0e18\u0e17\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e19\u0084\u0e40\u0e18\u0082\u0e40\u0e18\u2014\u0e40\u0e18\u0e15\u0e40\u0e19\u0088\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088'];
+  const msgs = result.warnings && result.warnings.length ? result.warnings : ['\u0e44\u0e21\u0e48\u0e21\u0e35\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19 \u2014 \u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e44\u0e14\u0e49\u0e2a\u0e2d\u0e14\u0e04\u0e25\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e2a\u0e21\u0e01\u0e32\u0e23\u0e41\u0e25\u0e30\u0e40\u0e07\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e02\u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08'];
   msgs.forEach(m => { const li=document.createElement('li'); li.textContent=m; list.appendChild(li); });
 
   // work steps
@@ -951,7 +951,7 @@ function calculate() {
     renderResult(cfg, result);
   } catch (err) {
     console.error(err);
-    setNotice(`\u0e40\u0e18\u0082\u0e40\u0e19\u0089\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e01\u0e40\u0e18\u0e19\u0e40\u0e18\u0e05\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u009c\u0e40\u0e19\u0088\u0e40\u0e18\u0e12\u0e40\u0e18\u0099\u0e40\u0e18\u0081\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u2022\u0e40\u0e18\u0e03\u0e40\u0e18\u0e07\u0e40\u0e18\u0088\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e0d\u0e40\u0e18\u009a: ${err.message}`, 'error');
+    setNotice(`\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e44\u0e21\u0e48\u0e1c\u0e48\u0e32\u0e19\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a: ${err.message}`, 'error');
     $('qGrid').hidden = true;
     $('nodeGrid').hidden = true;
     $('statusPanel').hidden = true;
@@ -966,15 +966,15 @@ async function copySummary() {
   const lines = [
     `FET Bias & Q-Point Analyzer (${cfg.caseId})`,
     `Device: ${deviceLabel(cfg.device)} | Bias: ${biasLabel(cfg.bias)}`,
-    `Inputs: VDD=${cfg.vddV}V, RD=${cfg.rdK}k\u0e2e\u0e09, RS=${cfg.rsK}k\u0e2e\u0e09` + (cfg.bias==='divider'?`, R1=${cfg.r1K}k\u0e2e\u0e09, R2=${cfg.r2K}k\u0e2e\u0e09`:'') + (cfg.bias==='fixed'?`, VGG=${cfg.vggV}V`:'') + (cfg.device!=='emos'?`, IDSS=${cfg.idssMa}mA, VP=${cfg.vpV}V`:`, VT=${cfg.vtV}V, K=${cfg.kMaV2}mA/V^2`),
+    `Inputs: VDD=${cfg.vddV}V, RD=${cfg.rdK}k\u03a9, RS=${cfg.rsK}k\u03a9` + (cfg.bias==='divider'?`, R1=${cfg.r1K}k\u03a9, R2=${cfg.r2K}k\u03a9`:'') + (cfg.bias==='fixed'?`, VGG=${cfg.vggV}V`:'') + (cfg.device!=='emos'?`, IDSS=${cfg.idssMa}mA, VP=${cfg.vpV}V`:`, VT=${cfg.vtV}V, K=${cfg.kMaV2}mA/V^2`),
     `IDQ=${fmt(result.idqMa,6)} mA, VGSQ=${fmt(result.vgsqV,6)} V, VDSQ=${fmt(result.vdsqV,6)} V`,
     `VG=${fmt(result.vgV,6)} V, VS=${fmt(result.vsV,6)} V, VD=${fmt(result.vdV,6)} V`,
     `Status: ${result.region}`,
     ...(result.warnings||[])
   ];
   const text = lines.join('\n');
-  try { await navigator.clipboard.writeText(text); setNotice('\u0e40\u0e18\u0084\u0e40\u0e18\u0e11\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e03\u0e40\u0e18\u0e18\u0e40\u0e18\u009b\u0e40\u0e18\u009c\u0e40\u0e18\u0e05\u0e40\u0e18\u0e05\u0e40\u0e18\u0e11\u0e40\u0e18\u009e\u0e40\u0e18\u0098\u0e40\u0e19\u008c\u0e40\u0e19\u0081\u0e40\u0e18\u0e05\u0e40\u0e19\u0089\u0e40\u0e18\u0e07', 'ok'); }
-  catch { setNotice('\u0e40\u0e18\u0084\u0e40\u0e18\u0e11\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e0a\u0e40\u0e18\u0e13\u0e40\u0e19\u20ac\u0e40\u0e18\u0e03\u0e40\u0e19\u0087\u0e40\u0e18\u0088 (\u0e40\u0e19\u20ac\u0e40\u0e18\u009a\u0e40\u0e18\u0e03\u0e40\u0e18\u0e12\u0e40\u0e18\u0e07\u0e40\u0e19\u008c\u0e40\u0e19\u20ac\u0e40\u0e18\u008b\u0e40\u0e18\u0e0d\u0e40\u0e18\u0e03\u0e40\u0e19\u008c\u0e40\u0e19\u0084\u0e40\u0e18\u0e01\u0e40\u0e19\u0088\u0e40\u0e18\u0e0d\u0e40\u0e18\u0099\u0e40\u0e18\u0e18\u0e40\u0e18\u008d\u0e40\u0e18\u0e12\u0e40\u0e18\u2022) \u0e42\u20ac\u201d \u0e40\u0e18\u0e0a\u0e40\u0e18\u0e12\u0e40\u0e18\u0e01\u0e40\u0e18\u0e12\u0e40\u0e18\u0e03\u0e40\u0e18\u2013\u0e40\u0e18\u0084\u0e40\u0e18\u0e11\u0e40\u0e18\u201d\u0e40\u0e18\u0e05\u0e40\u0e18\u0e0d\u0e40\u0e18\u0081\u0e40\u0e18\u201d\u0e40\u0e19\u0089\u0e40\u0e18\u0e07\u0e40\u0e18\u0e02\u0e40\u0e18\u2022\u0e40\u0e18\u0099\u0e40\u0e19\u20ac\u0e40\u0e18\u0e0d\u0e40\u0e18\u0087\u0e40\u0e19\u0084\u0e40\u0e18\u201d\u0e40\u0e19\u0089', 'warn'); }
+  try { await navigator.clipboard.writeText(text); setNotice('\u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01\u0e2a\u0e23\u0e38\u0e1b\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c\u0e41\u0e25\u0e49\u0e27', 'ok'); }
+  catch { setNotice('\u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08 (\u0e40\u0e1a\u0e23\u0e32\u0e27\u0e4c\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e44\u0e21\u0e48\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15) \u2014 \u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e44\u0e14\u0e49', 'warn'); }
 }
 
 /* ------------------ events / init ------------------ */
