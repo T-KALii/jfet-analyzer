@@ -359,8 +359,9 @@ function solve(cfg) {
         const validRoots = roots.filter(id => {
           const vgs = A - id * rsK;
           const vgsMax = (device === 'dmos') ? (vddV + 1) : 1e-6; // JFET should be <=0
-          return id >= -1e-9 && id <= idssMa + 1e-6 && vgs >= vpV - 1e-9 && vgs <= vgsMax;
-        }).map(id=>Math.max(0, Math.min(idssMa, id)));
+          const idMax = (device === 'dmos') ? Infinity : (idssMa + 1e-6); // d-MOSFET can have ID > IDSS when VGS>0
+          return id >= -1e-9 && id <= idMax && vgs >= vpV - 1e-9 && vgs <= vgsMax;
+        }).map(id=>Math.max(0, id));
         if (validRoots.length === 0) {
           const vgsAtZero = A;
           if (vgsAtZero <= vpV) {
