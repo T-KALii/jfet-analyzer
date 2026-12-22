@@ -1,5 +1,8 @@
 ﻿# FET Bias & Q-Point Analyzer (Lab 06, ต่อยอดจาก Lab 5)
 
+## 🔗 เปิดใช้งานออนไลน์ (GitHub Pages)
+**[https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/](https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/)**
+
 เว็บแอปสำหรับวิเคราะห์ DC Bias และ Q-point ของ N-channel **JFET / d-MOSFET / e-MOSFET** ครอบคลุมกรณี **EE01–EE09** (Fixed, Self, Voltage-Divider, Drain Feedback ตามความเหมาะสม)
 
 ## วิธีเปิดใช้งาน (Web)

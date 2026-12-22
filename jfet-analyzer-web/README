@@ -1,24 +1,19 @@
-﻿# JFET Analyzer (Web)
+﻿# FET Bias & Q-Point Analyzer (Lab 06)
 
-เปิดใช้งานเว็บคำนวณได้ที่นี่: **[เปิดเว็บ JFET Analyzer](https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/)**
+## 🔗 เปิดใช้งานออนไลน์ (GitHub Pages)
+**[https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/](https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/)**
 
-เว็บคำนวณแบบฝังตัว (ไม่ต้องติดตั้ง/ไม่มี dependency) ที่พอร์ตตรรกะจาก repository T-KALii/jfet-analyzer ไปเป็น HTML/CSS/JavaScript ธรรมดา
+หรือเปิด `index.html` ในโฟลเดอร์นี้ด้วยเบราว์เซอร์ (ไม่ต้องติดตั้ง/รันเซิร์ฟเวอร์)
 
-## วิธีใช้
-
-กดลิงก์ **[เปิดเว็บ JFET Analyzer](https://t-kalii.github.io/jfet-analyzer/jfet-analyzer-web/)** เพื่อเปิดใช้งานในเบราว์เซอร์ได้ทันที หรือเปิด index.html ในเครื่อง จากนั้นป้อนค่าแล้วกด **คำนวณผลลัพธ์**
-
-* ค่าเริ่มต้นคือ Case จาก README ของ repo: VDD = 15 V, RD = 2 kΩ, RS = 1 kΩ, IDSS = 8 mA, VP = -4 V
-* ปุ่มตัวอย่าง: Case 15 V, Case 6 V (ทดสอบ saturation warning), IDSS 12 mA, RS = 0
-* เลือกหน่วยได้ทุกช่อง (mA/A/μA, V/mV, Ω/kΩ/MΩ) — โปรแกรมแปลงเป็นหน่วยภายในก่อนคำนวณเสมอ
+เว็บแอปต่อยอดจาก Lab 5 สำหรับวิเคราะห์ DC Bias และ Q-point ของ N-channel **JFET / d-MOSFET / e-MOSFET** ครอบคลุมกรณี **EE01–EE09**
 
 ## สิ่งที่แสดง
+- เลือกชนิด FET และรูปแบบไบอัส (Fixed, Self, Voltage-Divider, Drain Feedback) พร้อมปุ่ม preset EE01–EE09
+- คำนวณ `IDQ, VGSQ, VDSQ` และแรงดัน node `VG, VS, VD`
+- กราฟ A: Transfer Characteristic + Bias Line (หาจุด Q บนแกน VGS–ID)
+- กราฟ B: DC Drain Load Line + จุด Q (แกน VDS–ID)
+- วงจรไบอัส SVG เปลี่ยนตามกรณีที่เลือก + แสดงสมการ/ขั้นตอนคำนวณ
+- ตรวจสถานะ/คำเตือน (Cutoff, ไม่ผ่าน saturation, ไม่มี physical root)
 
-| ส่วน | รายละเอียด |
-| :--- | :--- |
-| Validation | ตรวจ IDSS > 0, VP < 0, VGS min < max, VDD > 0, R ≥ 0 พร้อมข้อความภาษาไทย |
-| Q-point | IDQ, VGSQ, VDSQ, VDS(sat) (4 ทศนิยม) |
-| Status | Saturation Valid หรือ Model Warning พร้อมรายการคำเตือน (cutoff, VGS > 0, saturation fail) |
-| ขั้นตอนคำนวณ | แปลงหน่วย → รากสมการ quadratic → ตรวจ Shockley → KVL → เงื่อนไข saturation |
-| กราฟ | Transfer curve + self-bias load line + VP line + Q-point (วาดด้วย Canvas, hover ดูค่าได้) |
-| ตาราง/CSV | สวีป VGS จำนวน 200 จุด แสดงตัวอย่าง 21 จุด ดาวน์โหลด CSV ได้ |
+## หน่วยที่ใช้
+- IDSS/ID/IDQ: mA, แรงดัน: V, ความต้านทาน: kΩ, K: mA/V²
