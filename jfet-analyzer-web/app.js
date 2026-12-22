@@ -360,15 +360,16 @@ function solve(cfg) {
         const validRoots = roots.filter(id => {
           const vgs = A - id * rsK;
           const vgsMax = (device === 'dmos') ? (vddV + 1) : 1e-6; // JFET should be <=0
-          return id >= -1e-9 && id <= idssMa + 1e-6 && vgs >= vpV - 1e-9 && vgs <= vgsMax;
-        }).map(id=>Math.max(0, Math.min(idssMa, id)));
+          const idMax = (device === 'dmos') ? Infinity : (idssMa + 1e-6); // d-MOSFET can have ID > IDSS for VGS > 0
+          return id >= -1e-9 && id <= idMax && vgs >= vpV - 1e-9 && vgs <= vgsMax;
+        }).map(id=>Math.max(0, id));
         if (validRoots.length === 0) {
           const vgsAtZero = A;
           if (vgsAtZero <= vpV) {
             idqMa = 0; vgsqV = vgsAtZero; region='Cutoff'; warnings.push(`Cutoff: VGS \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 ${fmt(vgsqV,3)} V \u2264 VP`); statusKind='warn'; valid=false;
           } else {
             idqMa = NaN; vgsqV = NaN; region='No physical root';
-            warnings.push('\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07 VP \u2264 VGS \u0e41\u0e25\u0e30 0 \u2264 ID \u2264 IDSS');
+            warnings.push('\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e01\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07 VP \u2264 VGS \u0e41\u0e25\u0e30 ID \u2265 0');
             statusKind='error'; valid=false;
           }
         } else {
