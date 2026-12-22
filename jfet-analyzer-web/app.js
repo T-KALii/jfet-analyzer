@@ -781,6 +781,7 @@ function renderSchematic(cfg, result) {
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="เธงเธเธเธฃ ${cfg.caseId} ${devName} ${biasLabel(cfg.bias)}">
   <rect width="${W}" height="${H}" fill="#fbfdff" rx="8"/>
   <text x="18" y="28" font-size="15" font-weight="700" fill="#103658">${cfg.caseId} ยท ${devName} ยท ${biasLabel(cfg.bias)}</text>`;
+  svg += fet.svg;
 
   // VDD rail on top
   const railY = 55;
