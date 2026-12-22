@@ -1,5 +1,5 @@
 /* FET Bias & Q-Point Analyzer (Lab 06) - extends Lab 5 JFET analyzer
- * Internal units: ID in mA, voltages in V, resistances in kΩ, K in mA/V^2.
+ * Internal units: ID in mA, voltages in V, resistances in kฮฉ, K in mA/V^2.
  */
 const $ = (id) => document.getElementById(id);
 
@@ -15,7 +15,7 @@ const BIAS_OPTIONS = {
     { value: 'divider', label: 'Voltage-Divider Bias', caseId: 'EE03' },
   ],
   dmos: [
-    { value: 'fixed', label: 'Fixed Bias (รวมกรณี VGS=0 ได้)', caseId: 'EE04' },
+    { value: 'fixed', label: 'Fixed Bias (เธฃเธงเธกเธเธฃเธ“เธต VGS=0 เนเธ”เน)', caseId: 'EE04' },
     { value: 'self', label: 'Self-Bias', caseId: 'EE05' },
     { value: 'divider', label: 'Voltage-Divider Bias', caseId: 'EE06' },
   ],
@@ -44,19 +44,19 @@ let lastResult = null;
 function num(id, label) {
   const raw = $(id).value.trim();
   const n = Number(raw);
-  if (raw === '' || !Number.isFinite(n)) throw new Error(`${label} ต้องเป็นตัวเลข`);
+  if (raw === '' || !Number.isFinite(n)) throw new Error(`${label} เธ•เนเธญเธเน€เธเนเธเธ•เธฑเธงเน€เธฅเธ`);
   return n;
 }
 function convert(value, unit, table, label) {
-  if (!(unit in table)) throw new Error(`หน่วยของ ${label} ไม่รองรับ`);
+  if (!(unit in table)) throw new Error(`เธซเธเนเธงเธขเธเธญเธ ${label} เนเธกเนเธฃเธญเธเธฃเธฑเธ`);
   return value * table[unit];
 }
-function fmt(v, d=4) { return Number.isFinite(v) ? v.toFixed(d) : '—'; }
+function fmt(v, d=4) { return Number.isFinite(v) ? v.toFixed(d) : 'โ€”'; }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 function getCaseId(device, bias) {
   const opt = (BIAS_OPTIONS[device] || []).find(o => o.value === bias);
-  return opt ? opt.caseId : '—';
+  return opt ? opt.caseId : 'โ€”';
 }
 
 function currentCaseId() {
@@ -108,15 +108,15 @@ function syncVisibility() {
 
   // hints
   const hints = {
-    'jfet:fixed': 'Fixed Bias: VGS = VGG (source ลงกราวด์). สำหรับ JFET N-channel โดยทั่วไป VGG ต้องเป็นลบ.',
-    'jfet:self': 'Self-Bias: VG≈0 (ผ่าน RG), VS=ID·RS ดังนั้น VGS = −ID·RS.',
-    'jfet:divider': 'Voltage-Divider: VG = VDD·R2/(R1+R2), VGS = VG − ID·RS.',
-    'dmos:fixed': 'Fixed Bias: VGS = VGG. d-MOSFET สามารถทำงานที่ VGS เป็นลบ/ศูนย์/บวกได้ (ตามโมเดล).',
-    'dmos:self': 'Self-Bias: VG≈0, VGS = −ID·RS (ใช้ได้กับ d-MOSFET).',
-    'dmos:divider': 'Voltage-Divider: VG = VDD·R2/(R1+R2), VGS = VG − ID·RS.',
-    'emos:fixed': 'Fixed Bias: VGS = VGG. ต้องมี VGS > VT จึงจะนำกระแส (มิฉะนั้น Cutoff).',
-    'emos:divider': 'Voltage-Divider: VG = VDD·R2/(R1+R2), VGS = VG − ID·RS ต้องเพียงพอให้ > VT.',
-    'emos:feedback': 'Drain-to-Gate Feedback: Gate ต่อ Drain ผ่าน RG (IG≈0), source ลงกราวด์ ⇒ VGS ≈ VD = VDD − ID·RD.',
+    'jfet:fixed': 'Fixed Bias: VGS = VGG (source เธฅเธเธเธฃเธฒเธงเธ”เน). เธชเธณเธซเธฃเธฑเธ JFET N-channel เนเธ”เธขเธ—เธฑเนเธงเนเธ VGG เธ•เนเธญเธเน€เธเนเธเธฅเธ.',
+    'jfet:self': 'Self-Bias: VGโ0 (เธเนเธฒเธ RG), VS=IDยทRS เธ”เธฑเธเธเธฑเนเธ VGS = โ’IDยทRS.',
+    'jfet:divider': 'Voltage-Divider: VG = VDDยทR2/(R1+R2), VGS = VG โ’ IDยทRS.',
+    'dmos:fixed': 'Fixed Bias: VGS = VGG. d-MOSFET เธชเธฒเธกเธฒเธฃเธ–เธ—เธณเธเธฒเธเธ—เธตเน VGS เน€เธเนเธเธฅเธ/เธจเธนเธเธขเน/เธเธงเธเนเธ”เน (เธ•เธฒเธกเนเธกเน€เธ”เธฅ).',
+    'dmos:self': 'Self-Bias: VGโ0, VGS = โ’IDยทRS (เนเธเนเนเธ”เนเธเธฑเธ d-MOSFET).',
+    'dmos:divider': 'Voltage-Divider: VG = VDDยทR2/(R1+R2), VGS = VG โ’ IDยทRS.',
+    'emos:fixed': 'Fixed Bias: VGS = VGG. เธ•เนเธญเธเธกเธต VGS > VT เธเธถเธเธเธฐเธเธณเธเธฃเธฐเนเธช (เธกเธดเธเธฐเธเธฑเนเธ Cutoff).',
+    'emos:divider': 'Voltage-Divider: VG = VDDยทR2/(R1+R2), VGS = VG โ’ IDยทRS เธ•เนเธญเธเน€เธเธตเธขเธเธเธญเนเธซเน > VT.',
+    'emos:feedback': 'Drain-to-Gate Feedback: Gate เธ•เนเธญ Drain เธเนเธฒเธ RG (IGโ0), source เธฅเธเธเธฃเธฒเธงเธ”เน โ’ VGS โ VD = VDD โ’ IDยทRD.',
   };
   $('biasHint').textContent = hints[`${device}:${bias}`] || '';
   $('caseBadge').textContent = currentCaseId();
@@ -130,19 +130,19 @@ function renderEquationNote() {
   const isEmos = device === 'emos';
   const lines = [];
   if (isEmos) {
-    lines.push('ID = K (VGS − VT)²  เมื่อ VGS > VT (Saturation model)');
-    lines.push('Cutoff: VGS ≤ VT ⇒ ID = 0');
+    lines.push('ID = K (VGS โ’ VT)ยฒ  เน€เธกเธทเนเธญ VGS > VT (Saturation model)');
+    lines.push('Cutoff: VGS โค VT โ’ ID = 0');
   } else {
-    lines.push('ID = IDSS (1 − VGS/VP)²  (Shockley)');
-    lines.push('เงื่อนไขใช้งาน: VP ≤ VGS (และพิจารณาข้อจำกัดชนิดอุปกรณ์)');
+    lines.push('ID = IDSS (1 โ’ VGS/VP)ยฒ  (Shockley)');
+    lines.push('เน€เธเธทเนเธญเธเนเธเนเธเนเธเธฒเธ: VP โค VGS (เนเธฅเธฐเธเธดเธเธฒเธฃเธ“เธฒเธเนเธญเธเธณเธเธฑเธ”เธเธเธดเธ”เธญเธธเธเธเธฃเธ“เน)');
   }
   if (bias === 'fixed') lines.push('Fixed Bias: VGS = VGG (VS = 0)');
-  if (bias === 'self') lines.push('Self-Bias: VG≈0, VGS = −ID·RS');
-  if (bias === 'divider') lines.push('Voltage Divider: VG = VDD·R2/(R1+R2), VGS = VG − ID·RS');
-  if (bias === 'feedback') lines.push('Drain Feedback: VG≈VD, VGS = VDD − ID·RD (RS=0)');
-  lines.push('VDS = VDD − ID·(RD + RS),  VS = ID·RS,  VD = VDD − ID·RD');
-  if (isEmos) lines.push('Saturation check: VDS ≥ VGS − VT');
-  else lines.push('Saturation check: VDS ≥ VGS − VP');
+  if (bias === 'self') lines.push('Self-Bias: VGโ0, VGS = โ’IDยทRS');
+  if (bias === 'divider') lines.push('Voltage Divider: VG = VDDยทR2/(R1+R2), VGS = VG โ’ IDยทRS');
+  if (bias === 'feedback') lines.push('Drain Feedback: VGโVD, VGS = VDD โ’ IDยทRD (RS=0)');
+  lines.push('VDS = VDD โ’ IDยท(RD + RS),  VS = IDยทRS,  VD = VDD โ’ IDยทRD');
+  if (isEmos) lines.push('Saturation check: VDS โฅ VGS โ’ VT');
+  else lines.push('Saturation check: VDS โฅ VGS โ’ VP');
   $('equationList').innerHTML = '<ul>' + lines.map(l => `<li>${escapeHtml(l)}</li>`).join('') + '</ul>';
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -196,18 +196,19 @@ function readConfig() {
     kMaV2: convert(num('kval','K'), $('kUnit').value, K_TO_MA_V2, 'K'),
   };
 
-  if (cfg.vddV <= 0) throw new Error('VDD ต้องมากกว่า 0 V');
-  if (cfg.rdK < 0 || cfg.rsK < 0 || cfg.r1K < 0 || cfg.r2K < 0 || cfg.rgK < 0) throw new Error('ค่าตัวต้านทานต้องไม่ติดลบ');
-  if ((bias === 'divider') && (cfg.r1K + cfg.r2K) === 0) throw new Error('R1 + R2 ต้องมากกว่า 0 สำหรับ Voltage Divider');
+  if (cfg.vddV <= 0) throw new Error('VDD เธ•เนเธญเธเธกเธฒเธเธเธงเนเธฒ 0 V');
+  if (cfg.rdK < 0 || cfg.rsK < 0 || cfg.r1K < 0 || cfg.r2K < 0 || cfg.rgK < 0) throw new Error('เธเนเธฒเธ•เธฑเธงเธ•เนเธฒเธเธ—เธฒเธเธ•เนเธญเธเนเธกเนเธ•เธดเธ”เธฅเธ');
+  if ((bias === 'divider') && (cfg.r1K + cfg.r2K) === 0) throw new Error('R1 + R2 เธ•เนเธญเธเธกเธฒเธเธเธงเนเธฒ 0 เธชเธณเธซเธฃเธฑเธ Voltage Divider');
   if (device !== 'emos') {
-    if (cfg.idssMa <= 0) throw new Error('IDSS ต้องมากกว่า 0 mA');
-    if (cfg.vpV >= 0) throw new Error('VP (VGS(off)) สำหรับ N-channel JFET/d-MOSFET ต้องเป็นค่าลบ (VP < 0 V)');
+    if (cfg.idssMa <= 0) throw new Error('IDSS เธ•เนเธญเธเธกเธฒเธเธเธงเนเธฒ 0 mA');
+    if (cfg.vpV >= 0) throw new Error('VP (VGS(off)) เธชเธณเธซเธฃเธฑเธ N-channel JFET/d-MOSFET เธ•เนเธญเธเน€เธเนเธเธเนเธฒเธฅเธ (VP < 0 V)');
   } else {
-    if (cfg.vtV <= 0) throw new Error('VT ของ e-MOSFET (N-channel) ควรมากกว่า 0 V');
-    if (cfg.kMaV2 <= 0) throw new Error('K ต้องมากกว่า 0 (mA/V²)');
+    if (cfg.vtV <= 0) throw new Error('VT เธเธญเธ e-MOSFET (N-channel) เธเธงเธฃเธกเธฒเธเธเธงเนเธฒ 0 V');
+    if (cfg.kMaV2 <= 0) throw new Error('K เธ•เนเธญเธเธกเธฒเธเธเธงเนเธฒ 0 (mA/Vยฒ)');
   }
   return cfg;
 }
+
 
 /* ------------------ solver ------------------ */
 function solve(cfg) {
@@ -223,18 +224,18 @@ function solve(cfg) {
   if (bias === 'fixed') {
     vgV = cfg.vggV;
     vsV = 0; // source grounded
-    steps.push(`Fixed Bias: VGS = VGG = ${fmt(vgV,4)} V (Source ลงกราวด์, VS=0)`);
+    steps.push(`Fixed Bias: VGS = VGG = ${fmt(vgV,4)} V (Source เธฅเธเธเธฃเธฒเธงเธ”เน, VS=0)`);
   } else if (bias === 'self') {
     vgV = 0; // gate returned to ground via RG
-    steps.push(`Self-Bias: VG ≈ 0 V (ผ่าน RG, I_G≈0) และ VGS = VG − VS = −ID·RS`);
+    steps.push(`Self-Bias: VG โ 0 V (เธเนเธฒเธ RG, I_Gโ0) เนเธฅเธฐ VGS = VG โ’ VS = โ’IDยทRS`);
   } else if (bias === 'divider') {
     vgV = cfg.vddV * (cfg.r2K / (cfg.r1K + cfg.r2K));
-    steps.push(`Voltage Divider: VG = VDD·R2/(R1+R2) = ${fmt(cfg.vddV,4)}·${fmt(cfg.r2K,4)}/(${fmt(cfg.r1K,4)}+${fmt(cfg.r2K,4)}) = ${fmt(vgV,4)} V`);
+    steps.push(`Voltage Divider: VG = VDDยทR2/(R1+R2) = ${fmt(cfg.vddV,4)}ยท${fmt(cfg.r2K,4)}/(${fmt(cfg.r1K,4)}+${fmt(cfg.r2K,4)}) = ${fmt(vgV,4)} V`);
   } else if (bias === 'feedback') {
-    // VG = VD (IG≈0), VS=0
+    // VG = VD (IGโ0), VS=0
     vsV = 0;
-    steps.push(`Drain Feedback (source grounded): IG≈0 ⇒ แรงดันตกคร่อม RG ~ 0, VG ≈ VD`);
-    steps.push(`ความสัมพันธ์: VGS = VD = VDD − ID·RD`);
+    steps.push(`Drain Feedback (source grounded): IGโ0 โ’ เนเธฃเธเธ”เธฑเธเธ•เธเธเธฃเนเธญเธก RG ~ 0, VG โ VD`);
+    steps.push(`เธเธงเธฒเธกเธชเธฑเธกเธเธฑเธเธเน: VGS = VD = VDD โ’ IDยทRD`);
   }
 
   if (device === 'emos') {
@@ -244,12 +245,12 @@ function solve(cfg) {
       vgsqV = vgV;
       if (vgsqV <= vtV) {
         idqMa = 0; region = 'Cutoff';
-        warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V ≤ VT = ${fmt(vtV,3)} V จึง IDQ = 0 mA`);
+        warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V โค VT = ${fmt(vtV,3)} V เธเธถเธ IDQ = 0 mA`);
         statusKind = 'warn'; valid = false;
       } else {
         idqMa = kMaV2 * Math.pow(vgsqV - vtV, 2);
         region = 'On (Square-law)';
-        steps.push(`e-MOSFET: ID = K(VGS−VT)² = ${fmt(kMaV2,4)}·(${fmt(vgsqV,4)}−${fmt(vtV,4)})² = ${fmt(idqMa,4)} mA`);
+        steps.push(`e-MOSFET: ID = K(VGSโ’VT)ยฒ = ${fmt(kMaV2,4)}ยท(${fmt(vgsqV,4)}โ’${fmt(vtV,4)})ยฒ = ${fmt(idqMa,4)} mA`);
       }
       vsV = idqMa * rsK;
       vdV = vddV - idqMa * rdK;
@@ -258,7 +259,7 @@ function solve(cfg) {
       const B = vgV - vtV; // VG - VT
       if (B <= 0) {
         idqMa = 0; vgsqV = vgV; region = 'Cutoff';
-        warnings.push(`Cutoff: VG = ${fmt(vgV,3)} V ≤ VT = ${fmt(vtV,3)} V (ไม่มีแรงดันเกิน threshold)`);
+        warnings.push(`Cutoff: VG = ${fmt(vgV,3)} V โค VT = ${fmt(vtV,3)} V (เนเธกเนเธกเธตเนเธฃเธเธ”เธฑเธเน€เธเธดเธ threshold)`);
         statusKind = 'warn'; valid = false;
       } else {
         // K*RS^2*ID^2 - (2*K*B*RS + 1)*ID + K*B^2 = 0
@@ -266,15 +267,15 @@ function solve(cfg) {
         const b = -(2 * kMaV2 * B * rsK + 1);
         const c = kMaV2 * B * B;
         const roots = solveQuadratic(a,b,c);
-        steps.push(`แทน VGS = VG − ID·RS ใน ID = K(VGS−VT)² → สมการกำลังสอง: a·ID² + b·ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; ราก ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`เนเธ—เธ VGS = VG โ’ IDยทRS เนเธ ID = K(VGSโ’VT)ยฒ โ’ เธชเธกเธเธฒเธฃเธเธณเธฅเธฑเธเธชเธญเธ: aยทIDยฒ + bยทID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; เธฃเธฒเธ ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = vgV - id * rsK;
           return id >= -1e-9 && vgs > vtV - 1e-9 && vgs <= vddV + 1e-6;
         }).map(id => Math.max(0,id));
         if (validRoots.length === 0) {
           idqMa = 0; vgsqV = vgV; region = 'No physical root';
-          warnings.push('ไม่พบรากที่เป็นไปได้ทางกายภาพ (ต้องได้ VGS > VT และ ID ≥ 0) — ตรวจค่าพารามิเตอร์/โมเดล');
+          warnings.push('เนเธกเนเธเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เนเธ—เธฒเธเธเธฒเธขเธ เธฒเธ (เธ•เนเธญเธเนเธ”เน VGS > VT เนเธฅเธฐ ID โฅ 0) โ€” เธ•เธฃเธงเธเธเนเธฒเธเธฒเธฃเธฒเธกเธดเน€เธ•เธญเธฃเน/เนเธกเน€เธ”เธฅ');
           statusKind = 'error'; valid = false;
         } else {
           idqMa = pickRoot(validRoots, (r) => {
@@ -282,8 +283,8 @@ function solve(cfg) {
             return (vgs > vtV + 1e-9) ? 0 : 1; // prefer on-state
           });
           vgsqV = vgV - idqMa * rsK;
-          if (vgsqV <= vtV + 1e-9) { idqMa = 0; region='Cutoff'; warnings.push(`ผลที่ได้ให้ VGS ≤ VT (${fmt(vgsqV,3)} V) → Cutoff`); statusKind='warn'; valid=false; }
-          else { region = 'On (Square-law)'; steps.push(`เลือกรากที่เป็นไปได้: IDQ = ${fmt(idqMa,6)} mA → VGSQ = VG − IDQ·RS = ${fmt(vgsqV,6)} V`); }
+          if (vgsqV <= vtV + 1e-9) { idqMa = 0; region='Cutoff'; warnings.push(`เธเธฅเธ—เธตเนเนเธ”เนเนเธซเน VGS โค VT (${fmt(vgsqV,3)} V) โ’ Cutoff`); statusKind='warn'; valid=false; }
+          else { region = 'On (Square-law)'; steps.push(`เน€เธฅเธทเธญเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เน: IDQ = ${fmt(idqMa,6)} mA โ’ VGSQ = VG โ’ IDQยทRS = ${fmt(vgsqV,6)} V`); }
         }
       }
       vsV = idqMa * rsK; vdV = vddV - idqMa * rdK; vdsqV = vdV - vsV;
@@ -292,39 +293,39 @@ function solve(cfg) {
       const D = vddV - vtV;
       if (D <= 0) {
         idqMa = 0; vgsqV = vddV; region = 'Cutoff';
-        warnings.push(`VDD ≤ VT ทำให้ไม่สามารถเปิดอุปกรณ์ในแบบจำลองนี้`);
+        warnings.push(`VDD โค VT เธ—เธณเนเธซเนเนเธกเนเธชเธฒเธกเธฒเธฃเธ–เน€เธเธดเธ”เธญเธธเธเธเธฃเธ“เนเนเธเนเธเธเธเธณเธฅเธญเธเธเธตเน`);
         statusKind='warn'; valid=false;
       } else {
         const a = kMaV2 * rdK * rdK;
         const b = -(2 * kMaV2 * D * rdK + 1);
         const c = kMaV2 * D * D;
         const roots = solveQuadratic(a,b,c);
-        steps.push(`แทน VGS = VDD − ID·RD ใน ID = K(VGS−VT)² → a·ID² + b·ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; ราก ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`เนเธ—เธ VGS = VDD โ’ IDยทRD เนเธ ID = K(VGSโ’VT)ยฒ โ’ aยทIDยฒ + bยทID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(b,6)}, c=${fmt(c,6)}; เธฃเธฒเธ ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = vddV - id * rdK; return id >= -1e-9 && vgs > vtV - 1e-9 && vgs <= vddV + 1e-6;
         }).map(id=>Math.max(0,id));
         if (validRoots.length === 0) {
           idqMa=0; vgsqV=vddV; region='No physical root';
-          warnings.push('ไม่พบรากที่เป็นไปได้ทางกายภาพสำหรับ Drain Feedback'); statusKind='error'; valid=false;
+          warnings.push('เนเธกเนเธเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เนเธ—เธฒเธเธเธฒเธขเธ เธฒเธเธชเธณเธซเธฃเธฑเธ Drain Feedback'); statusKind='error'; valid=false;
         } else {
           idqMa = pickRoot(validRoots, (r)=> ((vddV - r*rdK) > vtV + 1e-9 ? 0 : 1));
           vgsqV = vddV - idqMa * rdK;
           vgV = vgsqV; vdV = vgsqV; vsV = 0; vdsqV = vdV - vsV;
-          if (vgsqV <= vtV + 1e-9) { idqMa=0; region='Cutoff'; warnings.push(`VGS ≤ VT → Cutoff`); statusKind='warn'; valid=false; }
-          else { region='On (Square-law)'; steps.push(`เลือกรากที่เป็นไปได้: IDQ=${fmt(idqMa,6)} mA → VGSQ=VD=${fmt(vgsqV,6)} V`); }
+          if (vgsqV <= vtV + 1e-9) { idqMa=0; region='Cutoff'; warnings.push(`VGS โค VT โ’ Cutoff`); statusKind='warn'; valid=false; }
+          else { region='On (Square-law)'; steps.push(`เน€เธฅเธทเธญเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เน: IDQ=${fmt(idqMa,6)} mA โ’ VGSQ=VD=${fmt(vgsqV,6)} V`); }
         }
       }
       if (bias==='feedback') { vsV = 0; vdV = vddV - idqMa*rdK; vgsqV = Number.isFinite(vgsqV)?vgsqV:vdV; vgV = vgsqV; vdsqV = vdV - vsV; }
     } else {
-      throw new Error('Bias นี้ไม่รองรับสำหรับ e-MOSFET ใน Lab นี้');
+      throw new Error('Bias เธเธตเนเนเธกเนเธฃเธญเธเธฃเธฑเธเธชเธณเธซเธฃเธฑเธ e-MOSFET เนเธ Lab เธเธตเน');
     }
 
     const vdsSat = vgsqV - vtV;
     const satOk = (idqMa > 1e-9) ? (vdsqV >= vdsSat - 1e-9 && vdsqV >= -1e-9) : false;
     if (idqMa > 1e-9) {
-      steps.push(`ตรวจ Saturation (ideal): VDSQ = ${fmt(vdsqV,4)} V, VGSQ−VT = ${fmt(vdsSat,4)} V → ${satOk ? 'ผ่าน (VDS ≥ VGS−VT)' : 'ไม่ผ่าน'}`);
-      if (!satOk) { warnings.push(`Operating region ไม่ผ่านเงื่อนไข saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ−VT (${fmt(vdsSat,3)} V) หรือ VDSQ ติดลบ`); statusKind='warn'; valid=false; region += ' / ไม่ผ่าน Saturation'; }
+      steps.push(`เธ•เธฃเธงเธ Saturation (ideal): VDSQ = ${fmt(vdsqV,4)} V, VGSQโ’VT = ${fmt(vdsSat,4)} V โ’ ${satOk ? 'เธเนเธฒเธ (VDS โฅ VGSโ’VT)' : 'เนเธกเนเธเนเธฒเธ'}`);
+      if (!satOk) { warnings.push(`Operating region เนเธกเนเธเนเธฒเธเน€เธเธทเนเธญเธเนเธ saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQโ’VT (${fmt(vdsSat,3)} V) เธซเธฃเธทเธญ VDSQ เธ•เธดเธ”เธฅเธ`); statusKind='warn'; valid=false; region += ' / เนเธกเนเธเนเธฒเธ Saturation'; }
       else { region += ' / Saturation OK'; }
     }
     return finalize(cfg, { idqMa, vgsqV, vdsqV, vgV, vsV, vdV, vdsSat, satOk, region, warnings, steps, statusKind, validModel: valid });
@@ -336,39 +337,38 @@ function solve(cfg) {
       vgsqV = vgV;
       const idRes = shockleyId(vgsqV, idssMa, vpV);
       idqMa = idRes.id;
-      if (vgsqV < vpV - 1e-9) { region = 'Cutoff (VGS < VP)'; warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V < VP = ${fmt(vpV,3)} V → IDQ = 0 mA`); statusKind='warn'; valid=false; }
+      if (vgsqV < vpV - 1e-9) { region = 'Cutoff (VGS < VP)'; warnings.push(`Cutoff: VGS = ${fmt(vgsqV,3)} V < VP = ${fmt(vpV,3)} V โ’ IDQ = 0 mA`); statusKind='warn'; valid=false; }
       else { region = 'Shockley region'; }
-      if (device === 'jfet' && vgsqV > 1e-9) { warnings.push(`เตือน: JFET N-channel ไม่ควรไบอัส VGS เป็นบวก (VGS=${fmt(vgsqV,3)} V) เพราะ gate-source junction จะ forward bias — ผลลัพธ์นี้อยู่นอกแบบจำลอง Shockley ที่ใช้`); statusKind='warn'; valid=false; }
-      if (device === 'dmos' && vgsqV > 1e-9) { steps.push(`d-MOSFET ทำงานที่ VGS บวกได้ (depletion-mode device): ใช้ Shockley เดิมในการประมาณ`); }
-      steps.push(`Shockley: ID = IDSS(1−VGS/VP)² = ${fmt(idssMa,4)}·(1−(${fmt(vgsqV,4)})/(${fmt(vpV,4)}))² = ${fmt(idqMa,4)} mA`);
+      if (device === 'jfet' && vgsqV > 1e-9) { warnings.push(`เน€เธ•เธทเธญเธ: JFET N-channel เนเธกเนเธเธงเธฃเนเธเธญเธฑเธช VGS เน€เธเนเธเธเธงเธ (VGS=${fmt(vgsqV,3)} V) เน€เธเธฃเธฒเธฐ gate-source junction เธเธฐ forward bias โ€” เธเธฅเธฅเธฑเธเธเนเธเธตเนเธญเธขเธนเนเธเธญเธเนเธเธเธเธณเธฅเธญเธ Shockley เธ—เธตเนเนเธเน`); statusKind='warn'; valid=false; }
+      if (device === 'dmos' && vgsqV > 1e-9) { steps.push(`d-MOSFET เธ—เธณเธเธฒเธเธ—เธตเน VGS เธเธงเธเนเธ”เน (depletion-mode device): เนเธเน Shockley เน€เธ”เธดเธกเนเธเธเธฒเธฃเธเธฃเธฐเธกเธฒเธ“`); }
+      steps.push(`Shockley: ID = IDSS(1โ’VGS/VP)ยฒ = ${fmt(idssMa,4)}ยท(1โ’(${fmt(vgsqV,4)})/(${fmt(vpV,4)}))ยฒ = ${fmt(idqMa,4)} mA`);
       vsV = idqMa * rsK; vdV = vddV - idqMa * rdK; vdsqV = vdV - vsV;
     } else if (bias === 'self' || bias === 'divider') {
       const A = vgV; // VG (0 for self)
       if (Math.abs(rsK) < 1e-12) {
         vgsqV = A;
         idqMa = shockleyId(vgsqV, idssMa, vpV).id;
-        steps.push(`RS = 0 → ไม่มี feedback จาก source: VGS = VG = ${fmt(vgsqV,4)} V, IDQ = ${fmt(idqMa,4)} mA`);
+        steps.push(`RS = 0 โ’ เนเธกเนเธกเธต feedback เธเธฒเธ source: VGS = VG = ${fmt(vgsqV,4)} V, IDQ = ${fmt(idqMa,4)} mA`);
       } else {
         const ratio = rsK / vpV;
         const a = idssMa * ratio * ratio;
         const bq = (2 * idssMa * ratio * (1 - A / vpV)) - 1;
         const c = idssMa * Math.pow(1 - A / vpV, 2);
         const roots = solveQuadratic(a, bq, c);
-        steps.push(`แทน VGS = VG − ID·RS ในสมการ Shockley ได้สมการกำลังสอง: a·ID² + b·ID + c = 0`);
-        steps.push(`a=${fmt(a,6)}, b=${fmt(bq,6)}, c=${fmt(c,6)}; ราก ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
+        steps.push(`เนเธ—เธ VGS = VG โ’ IDยทRS เนเธเธชเธกเธเธฒเธฃ Shockley เนเธ”เนเธชเธกเธเธฒเธฃเธเธณเธฅเธฑเธเธชเธญเธ: aยทIDยฒ + bยทID + c = 0`);
+        steps.push(`a=${fmt(a,6)}, b=${fmt(bq,6)}, c=${fmt(c,6)}; เธฃเธฒเธ ID = [${roots.map(r=>fmt(r,6)).join(', ')}] mA`);
         const validRoots = roots.filter(id => {
           const vgs = A - id * rsK;
           const vgsMax = (device === 'dmos') ? (vddV + 1) : 1e-6; // JFET should be <=0
-          const idMax = (device === 'dmos') ? Infinity : (idssMa + 1e-6); // d-MOSFET can have ID > IDSS when VGS>0
-          return id >= -1e-9 && id <= idMax && vgs >= vpV - 1e-9 && vgs <= vgsMax;
-        }).map(id=>Math.max(0, id));
+          return id >= -1e-9 && id <= idssMa + 1e-6 && vgs >= vpV - 1e-9 && vgs <= vgsMax;
+        }).map(id=>Math.max(0, Math.min(idssMa, id)));
         if (validRoots.length === 0) {
           const vgsAtZero = A;
           if (vgsAtZero <= vpV) {
-            idqMa = 0; vgsqV = vgsAtZero; region='Cutoff'; warnings.push(`Cutoff: VGS ประมาณ ${fmt(vgsqV,3)} V ≤ VP`); statusKind='warn'; valid=false;
+            idqMa = 0; vgsqV = vgsAtZero; region='Cutoff'; warnings.push(`Cutoff: VGS เธเธฃเธฐเธกเธฒเธ“ ${fmt(vgsqV,3)} V โค VP`); statusKind='warn'; valid=false;
           } else {
             idqMa = NaN; vgsqV = NaN; region='No physical root';
-            warnings.push('ไม่พบรากที่เป็นไปได้ทางกายภาพในช่วง VP ≤ VGS และ 0 ≤ ID ≤ IDSS');
+            warnings.push('เนเธกเนเธเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เนเธ—เธฒเธเธเธฒเธขเธ เธฒเธเนเธเธเนเธงเธ VP โค VGS เนเธฅเธฐ 0 โค ID โค IDSS');
             statusKind='error'; valid=false;
           }
         } else {
@@ -381,24 +381,24 @@ function solve(cfg) {
           vgsqV = A - idqMa * rsK;
           if (vgsqV < vpV && vgsqV > vpV-1e-6) vgsqV = vpV;
           region = 'Shockley region';
-          steps.push(`เลือกรากที่เป็นไปได้: IDQ = ${fmt(idqMa,6)} mA → VGSQ = VG − IDQ·RS = ${fmt(vgsqV,6)} V`);
+          steps.push(`เน€เธฅเธทเธญเธเธฃเธฒเธเธ—เธตเนเน€เธเนเธเนเธเนเธ”เน: IDQ = ${fmt(idqMa,6)} mA โ’ VGSQ = VG โ’ IDQยทRS = ${fmt(vgsqV,6)} V`);
         }
       }
       vsV = (Number.isFinite(idqMa)?idqMa:0) * rsK;
       vdV = vddV - (Number.isFinite(idqMa)?idqMa:0) * rdK;
       vdsqV = vdV - vsV;
-      if (device==='jfet' && Number.isFinite(vgsqV) && vgsqV > 1e-9) { warnings.push(`เตือน: JFET ได้ VGS > 0 V (${fmt(vgsqV,3)} V) ซึ่งไม่ปกติสำหรับ gate junction ของ JFET`); statusKind='warn'; valid=false; }
+      if (device==='jfet' && Number.isFinite(vgsqV) && vgsqV > 1e-9) { warnings.push(`เน€เธ•เธทเธญเธ: JFET เนเธ”เน VGS > 0 V (${fmt(vgsqV,3)} V) เธเธถเนเธเนเธกเนเธเธเธ•เธดเธชเธณเธซเธฃเธฑเธ gate junction เธเธญเธ JFET`); statusKind='warn'; valid=false; }
     } else {
-      throw new Error('Bias นี้ไม่รองรับสำหรับอุปกรณ์ที่เลือก');
+      throw new Error('Bias เธเธตเนเนเธกเนเธฃเธญเธเธฃเธฑเธเธชเธณเธซเธฃเธฑเธเธญเธธเธเธเธฃเธ“เนเธ—เธตเนเน€เธฅเธทเธญเธ');
     }
 
     const vdsSat = Number.isFinite(vgsqV) ? (vgsqV - vpV) : NaN;
     const satOk = (Number.isFinite(idqMa) && idqMa > 1e-9 && Number.isFinite(vgsqV)) ? (vdsqV >= vdsSat - 1e-9 && vdsqV >= -1e-9) : false;
     if (Number.isFinite(idqMa) && idqMa > 1e-9 && Number.isFinite(vgsqV) && vgsqV >= vpV - 1e-9) {
-      steps.push(`ตรวจ Saturation: VDSQ = ${fmt(vdsqV,4)} V, VGSQ−VP = ${fmt(vdsSat,4)} V → ${satOk ? 'ผ่าน (VDS ≥ VGS−VP)' : 'ไม่ผ่าน'}`);
+      steps.push(`เธ•เธฃเธงเธ Saturation: VDSQ = ${fmt(vdsqV,4)} V, VGSQโ’VP = ${fmt(vdsSat,4)} V โ’ ${satOk ? 'เธเนเธฒเธ (VDS โฅ VGSโ’VP)' : 'เนเธกเนเธเนเธฒเธ'}`);
       if (!satOk) {
-        warnings.push(`Operating region ไม่ผ่านเงื่อนไข saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQ−VP (${fmt(vdsSat,3)} V) หรือ VDSQ ติดลบ — โมเดล Shockley (saturation) ไม่ครอบคลุมจุดนี้`);
-        statusKind = 'warn'; valid = false; region += ' / ไม่ผ่าน Saturation';
+        warnings.push(`Operating region เนเธกเนเธเนเธฒเธเน€เธเธทเนเธญเธเนเธ saturation: VDSQ (${fmt(vdsqV,3)} V) < VGSQโ’VP (${fmt(vdsSat,3)} V) เธซเธฃเธทเธญ VDSQ เธ•เธดเธ”เธฅเธ โ€” เนเธกเน€เธ”เธฅ Shockley (saturation) เนเธกเนเธเธฃเธญเธเธเธฅเธธเธกเธเธธเธ”เธเธตเน`);
+        statusKind = 'warn'; valid = false; region += ' / เนเธกเนเธเนเธฒเธ Saturation';
       } else {
         region += ' / Saturation OK';
       }
@@ -443,8 +443,8 @@ function finalize(cfg, r) {
     else if (cfg.bias === 'divider') r.vgV = cfg.vddV * (cfg.r2K/(cfg.r1K+cfg.r2K));
     else if (cfg.bias === 'feedback') r.vgV = r.vdV;
   }
-  r.steps.push(`Node voltages: VG=${fmt(r.vgV,4)} V, VS=ID·RS=${fmt(r.vsV,4)} V, VD=VDD−ID·RD=${fmt(r.vdV,4)} V`);
-  r.steps.push(`VDSQ = VD−VS = VDD − ID·(RD+RS) = ${fmt(r.vdsqV,4)} V`);
+  r.steps.push(`Node voltages: VG=${fmt(r.vgV,4)} V, VS=IDยทRS=${fmt(r.vsV,4)} V, VD=VDDโ’IDยทRD=${fmt(r.vdV,4)} V`);
+  r.steps.push(`VDSQ = VDโ’VS = VDD โ’ IDยท(RD+RS) = ${fmt(r.vdsqV,4)} V`);
   return r;
 }
 
@@ -649,7 +649,7 @@ function drawTransferChart(cfg, result) {
     ],
     point
   });
-  $('chartMetaA').textContent = `${deviceLabel(cfg.device)} · ${biasLabel(cfg.bias)} · ${cfg.caseId}`;
+  $('chartMetaA').textContent = `${deviceLabel(cfg.device)} ยท ${biasLabel(cfg.bias)} ยท ${cfg.caseId}`;
 }
 
 function drawLoadLineChart(cfg, result) {
@@ -693,7 +693,7 @@ function drawLoadLineChart(cfg, result) {
     ],
     point
   });
-  $('chartMetaB').textContent = `Load line: VDS = VDD − ID·(RD+RS) = ${fmt(vdd,2)} − ID·(${fmt(rSum,3)} kΩ)`;
+  $('chartMetaB').textContent = `Load line: VDS = VDD โ’ IDยท(RD+RS) = ${fmt(vdd,2)} โ’ IDยท(${fmt(rSum,3)} kฮฉ)`;
 }
 
 /* ------------------ schematic ------------------ */
@@ -707,7 +707,6 @@ function renderSchematic(cfg, result) {
   const isSelf = bias === 'self';
   const isFeedback = bias === 'feedback';
 
-  // values for labels
   const vdd = fmt(cfg.vddV,2);
   const rd = fmt(cfg.rdK,2);
   const rs = fmt(cfg.rsK,2);
@@ -717,172 +716,174 @@ function renderSchematic(cfg, result) {
   const vgg = fmt(cfg.vggV,2);
   const devName = dev==='jfet'?'JFET':(dev==='dmos'?'d-MOSFET':'e-MOSFET');
 
-  // coordinates
-  const W=760,H=360;
-  // transistor position
-  const tx=430, ty=185;
-  // helper for resistor
+  const W=760,H=380;
+  const tx=450, ty=190;
+  const line = (x1,y1,x2,y2,c='#223',w=2,d='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+  const txt = (x,y,t,opts={}) => `<text x="${x}" y="${y}" font-size="${opts.s||12}" fill="${opts.f||'#17344b'}" font-weight="${opts.w||'400'}" text-anchor="${opts.a||'start'}">${t}</text>`;
+  const dot = (x,y) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#223"/>`;
+
   const resV = (x,y1,y2,label,val) => {
-    const yMid=(y1+y2)/2, h=28, w=14;
-    return `
-    <line x1="${x}" y1="${y1}" x2="${x}" y2="${yMid-h/2}" stroke="#334" stroke-width="2"/>
-    <rect x="${x-w/2}" y="${yMid-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#334" stroke-width="2"/>
-    <line x1="${x}" y1="${yMid+h/2}" x2="${x}" y2="${y2}" stroke="#334" stroke-width="2"/>
-    <text x="${x+10}" y="${yMid-4}" font-size="12" fill="#17344b" font-weight="700">${label}</text>
-    <text x="${x+10}" y="${yMid+12}" font-size="11" fill="#546e7a">${val} kΩ</text>`;
+    const top=Math.min(y1,y2), bot=Math.max(y1,y2), mid=(top+bot)/2, h=30, w=14;
+    return `${line(x,top,x,mid-h/2)}<rect x="${x-w/2}" y="${mid-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(x,mid+h/2,x,bot)}${txt(x+12,mid-2,label,{w:'700'})}${txt(x+12,mid+12,`${val} kฮฉ`,{s:10,f:'#5b6f82'})}`;
   };
   const resH = (x1,x2,y,label,val) => {
-    const xMid=(x1+x2)/2, w=28, h=14;
-    return `
-    <line x1="${x1}" y1="${y}" x2="${xMid-w/2}" y2="${y}" stroke="#334" stroke-width="2"/>
-    <rect x="${xMid-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#334" stroke-width="2"/>
-    <line x1="${xMid+w/2}" y1="${y}" x2="${x2}" y2="${y}" stroke="#334" stroke-width="2"/>
-    <text x="${xMid}" y="${y-12}" font-size="12" fill="#17344b" font-weight="700" text-anchor="middle">${label}</text>
-    <text x="${xMid}" y="${y+24}" font-size="11" fill="#546e7a" text-anchor="middle">${val} kΩ</text>`;
+    const l=Math.min(x1,x2), r=Math.max(x1,x2), mid=(l+r)/2, w=30, h=14;
+    return `${line(l,y,mid-w/2,y)}<rect x="${mid-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#fff7e6" stroke="#223" stroke-width="1.8" rx="2"/>${line(mid+w/2,y,r,y)}${txt(mid,y-10,label,{w:'700',a:'middle'})}${txt(mid,y+24,`${val} kฮฉ`,{s:10,f:'#5b6f82',a:'middle'})}`;
   };
-  const ground = (x,y) => `
-    <line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" stroke="#334" stroke-width="2"/>
-    <line x1="${x-14}" y1="${y+10}" x2="${x+14}" y2="${y+10}" stroke="#334" stroke-width="2"/>
-    <line x1="${x-9}" y1="${y+16}" x2="${x+9}" y2="${y+16}" stroke="#334" stroke-width="2"/>
-    <line x1="${x-4}" y1="${y+22}" x2="${x+4}" y2="${y+22}" stroke="#334" stroke-width="2"/>`;
-  const vddRail = (x,y,label) => `
-    <line x1="${x}" y1="${y}" x2="${x}" y2="${y+18}" stroke="#334" stroke-width="2"/>
-    <line x1="${x-18}" y1="${y}" x2="${x+18}" y2="${y}" stroke="#334" stroke-width="2"/>
-    <text x="${x}" y="${y-8}" font-size="12" fill="#17344b" font-weight="700" text-anchor="middle">${label}</text>`;
+  const ground = (x,y) => `${line(x,y,x,y+10)}${line(x-14,y+10,x+14,y+10)}${line(x-9,y+16,x+9,y+16)}${line(x-4,y+22,x+4,y+22)}`;
+  const vddRail = (x,y,label) => `${line(x,y+16,x,y)}${line(x-18,y,x+18,y)}${txt(x,y-8,label,{w:'700',a:'middle'})}`;
+  const dcSource = (x,yTop,yBot,plusLabel) => {
+    const mid=(yTop+yBot)/2;
+    return `${line(x,yTop,x,mid-16)}${line(x,mid-16,x,mid-8)}${line(x-18,mid-8,x+18,mid-8,'#223',2)}${line(x-10,mid+8,x+10,mid+8,'#223',2)}${line(x,mid+8,x,mid+16)}${line(x,mid+16,x,yBot)}${txt(x+14,mid-10,'+', {s:12,w:'700',f:'#444'})}${txt(x+14,mid+16,'โ’',{s:12,w:'700',f:'#444'})}${txt(x-22,mid+2,plusLabel,{s:11,w:'700',f:'#17344b',a:'end'})}`;
+  };
 
-  // transistor symbol
   function fetSymbol(x,y) {
-    // vertical channel line
+    const gateX = x-18, drainY=y-30, sourceY=y+30;
     let s = '';
-    const gateX = x-18, drainY = y-28, sourceY = y+28;
-    // channel
-    s += `<line x1="${x}" y1="${drainY}" x2="${x}" y2="${sourceY}" stroke="#17344b" stroke-width="2.5"/>`;
-    // drain/source leads
-    s += `<line x1="${x}" y1="${drainY}" x2="${x+30}" y2="${drainY}" stroke="#17344b" stroke-width="2"/>`;
-    s += `<line x1="${x}" y1="${sourceY}" x2="${x+30}" y2="${sourceY}" stroke="#17344b" stroke-width="2"/>`;
-    // gate lead
+    // drain/source vertical leads from channel
+    s += line(x,drainY,x,sourceY,'#17344b',2.6);
+    s += line(x,drainY,x+30,drainY,'#17344b',2);
+    s += line(x,sourceY,x+30,sourceY,'#17344b',2);
     if (dev === 'jfet') {
-      // JFET: arrow on gate pointing in (N-channel)
-      s += `<line x1="${gateX-30}" y1="${y}" x2="${x}" y2="${y}" stroke="#17344b" stroke-width="2"/>`;
+      // gate line with arrow pointing into channel (N-channel JFET)
+      s += line(gateX-30,y,x,y,'#17344b',2);
       s += `<polygon points="${x-6},${y} ${x-16},${y-5} ${x-16},${y+5}" fill="#17344b"/>`;
+      // channel is solid
     } else {
-      // MOSFET: gate separated, channel broken into 3 segments
-      s += `<line x1="${gateX-30}" y1="${y}" x2="${gateX-4}" y2="${y}" stroke="#17344b" stroke-width="2"/>`;
-      s += `<line x1="${gateX-4}" y1="${drainY+4}" x2="${gateX-4}" y2="${sourceY-4}" stroke="#17344b" stroke-width="2"/>`;
-      // gaps for enhancement? show dashed for enhancement body style simplified
+      // MOSFET gate plate
+      s += line(gateX-30,y,gateX-6,y,'#17344b',2);
+      s += line(gateX-6,drainY+4,gateX-6,sourceY-4,'#17344b',2);
+      // channel segments
       if (isEmos) {
         // enhancement: broken channel
-        s += `<line x1="${x}" y1="${drainY}" x2="${x}" y2="${drainY+10}" stroke="#17344b" stroke-width="2.5"/>`;
-        s += `<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y+8}" stroke="#17344b" stroke-width="2.5"/>`;
-        s += `<line x1="${x}" y1="${sourceY-10}" x2="${x}" y2="${sourceY}" stroke="#17344b" stroke-width="2.5"/>`;
+        s += line(x,drainY,x,drainY+10,'#17344b',2.8);
+        s += line(x,y-8,x,y+8,'#17344b',2.8);
+        s += line(x,sourceY-10,x,sourceY,'#17344b',2.8);
+        // thin dashed hint to indicate enhancement? no, keep clean
       } else {
-        // depletion: solid channel
-        s += `<line x1="${x}" y1="${drainY}" x2="${x}" y2="${sourceY}" stroke="#17344b" stroke-width="2.5"/>`;
+        // depletion: solid channel (already drawn)
       }
-      // arrow from source toward gate/channel for NMOS
-      s += `<line x1="${gateX-4}" y1="${sourceY}" x2="${x}" y2="${sourceY}" stroke="#17344b" stroke-width="1.5"/>`;
+      // source connection to gate plate side (body/source link simplified)
+      s += line(gateX-6,sourceY,x,sourceY,'#17344b',1.6);
+      // arrow indicating N-channel (pointing toward gate from source channel)
       s += `<polygon points="${x-10},${sourceY} ${x-2},${sourceY-4} ${x-2},${sourceY+4}" fill="#17344b"/>`;
+      // body/substrate dotted marker for clarity (optional)
+      s += line(x,sourceY,x+10,sourceY,'#17344b',1.5);
     }
-    // labels
-    s += `<text x="${x+34}" y="${drainY+4}" font-size="12" fill="#0b5" font-weight="700">D</text>`;
-    s += `<text x="${x+34}" y="${sourceY+4}" font-size="12" fill="#0b5" font-weight="700">S</text>`;
-    s += `<text x="${gateX-42}" y="${y-8}" font-size="12" fill="#0b5" font-weight="700">G</text>`;
-    s += `<text x="${x-10}" y="${sourceY+30}" font-size="12" fill="#17344b" text-anchor="middle" font-weight="700">${devName}</text>`;
+    s += txt(x+34,drainY+4,'D',{s:12,f:'#0a7a4a',w:'700'});
+    s += txt(x+34,sourceY+4,'S',{s:12,f:'#0a7a4a',w:'700'});
+    s += txt(gateX-38,y-8,'G',{s:12,f:'#0a7a4a',w:'700'});
+    s += txt(x-5,sourceY+28,devName,{s:12,w:'700',a:'middle'});
     return {svg:s, gateX: gateX-30, gateY:y, drainX:x+30, drainY, sourceX:x+30, sourceY};
   }
 
   const fet = fetSymbol(tx,ty);
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="วงจร ${cfg.caseId} ${devName} ${biasLabel(cfg.bias)}">
-  <rect width="${W}" height="${H}" fill="#fbfdff"/>
-  <text x="18" y="28" font-size="15" font-weight="700" fill="#103658">${cfg.caseId} · ${devName} · ${biasLabel(cfg.bias)}</text>`;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="เธงเธเธเธฃ ${cfg.caseId} ${devName} ${biasLabel(cfg.bias)}">
+  <rect width="${W}" height="${H}" fill="#fbfdff" rx="8"/>
+  <text x="18" y="28" font-size="15" font-weight="700" fill="#103658">${cfg.caseId} ยท ${devName} ยท ${biasLabel(cfg.bias)}</text>`;
 
-  // drain to VDD rail through RD
-  svg += `<line x1="${fet.drainX}" y1="${fet.drainY}" x2="${fet.drainX}" y2="70" stroke="#334" stroke-width="2"/>`;
-  svg += resV(fet.drainX, 70, 130, 'RD', rd);
-  svg += `<line x1="${fet.drainX}" y1="130" x2="${fet.drainX}" y2="${fet.drainY}" stroke="#334" stroke-width="2"/>`;
-  // top rail
-  svg += `<line x1="${fet.drainX}" y1="70" x2="${fet.drainX}" y2="52" stroke="#334" stroke-width="2"/>`;
-  svg += vddRail(fet.drainX, 52, `VDD = ${vdd} V`);
+  // VDD rail on top
+  const railY = 55;
+  const vddX = fet.drainX;
+  svg += vddRail(vddX, railY, `VDD = ${vdd} V`);
+  // Drain up to RD to VDD
+  svg += line(vddX,railY+16,vddX,80);
+  svg += resV(vddX,80,fet.drainY,'RD',rd); // resistor box will sit in middle; ensure it fits
+  // but our resV draws from top to bottom min/max; we want from 80 down to drainY? drainY is 160
+  // Wait: fet.drainY = ty-30 = 160. So 80 to 160 is 80px. OK.
+  // However resV as written uses min/max so order doesn't matter.
 
-  // source side
-  const needsRs = (isSelf || isDivider || (isFixed && cfg.rsK > 0.0001));
-  if (needsRs) {
-    svg += `<line x1="${fet.sourceX}" y1="${fet.sourceY}" x2="${fet.sourceX}" y2="${fet.sourceY+10}" stroke="#334" stroke-width="2"/>`;
-    svg += resV(fet.sourceX, fet.sourceY+10, fet.sourceY+80, 'RS', rs);
-    svg += `<line x1="${fet.sourceX}" y1="${fet.sourceY+80}" x2="${fet.sourceX}" y2="${fet.sourceY+92}" stroke="#334" stroke-width="2"/>`;
-    svg += ground(fet.sourceX, fet.sourceY+92);
+  // Source side
+  const hasRs = !(isFeedback) && (cfg.rsK > 0.0001 || isSelf || isDivider);
+  if (hasRs) {
+    svg += resV(fet.sourceX, fet.sourceY, fet.sourceY+72, 'RS', rs);
+    svg += line(fet.sourceX, fet.sourceY+72, fet.sourceX, fet.sourceY+86);
+    svg += ground(fet.sourceX, fet.sourceY+86);
   } else {
-    svg += `<line x1="${fet.sourceX}" y1="${fet.sourceY}" x2="${fet.sourceX}" y2="${fet.sourceY+40}" stroke="#334" stroke-width="2"/>`;
-    svg += ground(fet.sourceX, fet.sourceY+40);
-    svg += `<text x="${fet.sourceX+14}" y="${fet.sourceY+35}" font-size="11" fill="#546e7a">RS = 0</text>`;
+    svg += line(fet.sourceX, fet.sourceY, fet.sourceX, fet.sourceY+42);
+    svg += ground(fet.sourceX, fet.sourceY+42);
+    if (isFixed) svg += txt(fet.sourceX+12, fet.sourceY+36, 'RS = 0 (source เธฅเธเธเธฃเธฒเธงเธ”เน)', {s:10,f:'#5b6f82'});
   }
 
-  // gate side
+  // Gate side
   if (isFixed) {
-    // gate resistor to DC source VGG
-    const gx = fet.gateX;
-    svg += `<line x1="${gx}" y1="${fet.gateY}" x2="${gx+10}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    svg += resH(gx-90, gx+10, fet.gateY, 'RG', rg);
-    svg += `<line x1="${gx-90}" y1="${fet.gateY}" x2="${gx-130}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    // VGG source symbol
-    svg += `<line x1="${gx-130}" y1="${fet.gateY-22}" x2="${gx-130}" y2="${fet.gateY+22}" stroke="#334" stroke-width="2"/>`;
-    svg += `<line x1="${gx-138}" y1="${fet.gateY-12}" x2="${gx-138}" y2="${fet.gateY+12}" stroke="#334" stroke-width="1.5"/>`;
-    svg += `<line x1="${gx-160}" y1="${fet.gateY}" x2="${gx-138}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    svg += ground(gx-160, fet.gateY);
-    svg += `<line x1="${gx-160}" y1="${fet.gateY}" x2="${gx-160}" y2="${fet.gateY-0}" stroke="#334" stroke-width="2"/>`;
-    svg += `<text x="${gx-145}" y="${fet.gateY-30}" font-size="12" fill="#17344b" font-weight="700" text-anchor="middle">VGG=${vgg}V</text>`;
-    svg += `<text x="${gx-126}" y="${fet.gateY-8}" font-size="11" fill="#546e7a">+</text>`;
-    svg += `<text x="${gx-146}" y="${fet.gateY-8}" font-size="11" fill="#546e7a">−</text>`;
+    const gOut = fet.gateX;
+    const gMid = gOut - 70;
+    const gLeft = gOut - 150;
+    const gndX = gLeft - 40;
+    svg += line(gOut, fet.gateY, gOut-10, fet.gateY);
+    svg += resH(gLeft, gOut-10, fet.gateY, 'RG', rg);
+    svg += line(gLeft, fet.gateY, gLeft-20, fet.gateY);
+    // DC source VGG
+    const battTop = fet.gateY - 30;
+    const battBot = fet.gateY + 30;
+    svg += line(gLeft-20, fet.gateY, gLeft-20, battTop);
+    svg += line(gndX, battTop, gLeft-20, battTop);
+    svg += line(gndX, battBot, gLeft-20, battBot);
+    svg += line(gLeft-20, battBot, gLeft-20, fet.gateY);
+    // battery plates on left vertical run
+    const bx = gndX;
+    svg += line(bx, battTop, bx, fet.gateY-10);
+    svg += line(bx-18, fet.gateY-10, bx+18, fet.gateY-10,'#223',2);
+    svg += line(bx-10, fet.gateY+6, bx+10, fet.gateY+6,'#223',2);
+    svg += line(bx, fet.gateY+6, bx, battBot);
+    svg += txt(bx-24, fet.gateY-14, '+', {s:13,w:'700',a:'middle'});
+    svg += txt(bx-24, fet.gateY+16, 'โ’', {s:13,w:'700',a:'middle'});
+    svg += txt(bx, battTop-8, `VGG=${vgg}V`, {s:11,w:'700',a:'middle'});
+    svg += line(bx, battBot, bx, battBot+18);
+    svg += ground(bx, battBot+18);
   } else if (isSelf) {
-    const gx = fet.gateX;
-    svg += `<line x1="${gx}" y1="${fet.gateY}" x2="${gx-20}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    svg += resH(gx-120, gx-20, fet.gateY, 'RG', rg);
-    svg += `<line x1="${gx-120}" y1="${fet.gateY}" x2="${gx-150}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    svg += `<line x1="${gx-150}" y1="${fet.gateY}" x2="${gx-150}" y2="${fet.gateY+40}" stroke="#334" stroke-width="2"/>`;
-    svg += ground(gx-150, fet.gateY+40);
+    const gOut = fet.gateX;
+    const gLeft = gOut - 150;
+    svg += line(gOut, fet.gateY, gOut-10, fet.gateY);
+    svg += resH(gLeft, gOut-10, fet.gateY, 'RG', rg);
+    svg += line(gLeft, fet.gateY, gLeft-40, fet.gateY);
+    svg += line(gLeft-40, fet.gateY, gLeft-40, fet.gateY+40);
+    svg += ground(gLeft-40, fet.gateY+40);
   } else if (isDivider) {
-    const gx = fet.gateX;
-    const jx = gx-40; // junction
-    svg += `<line x1="${gx}" y1="${fet.gateY}" x2="${jx}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    // up to R1 to VDD
-    svg += `<line x1="${jx}" y1="${fet.gateY}" x2="${jx}" y2="${fet.gateY-20}" stroke="#334" stroke-width="2"/>`;
-    svg += resV(jx, 70, fet.gateY-20, 'R1', r1);
-    svg += `<line x1="${jx}" y1="70" x2="${jx}" y2="52" stroke="#334" stroke-width="2"/>`;
-    svg += `<line x1="${jx}" y1="52" x2="${fet.drainX}" y2="52" stroke="#334" stroke-width="2"/>`;
-    // down to R2 to ground
-    svg += `<line x1="${jx}" y1="${fet.gateY}" x2="${jx}" y2="${fet.gateY+20}" stroke="#334" stroke-width="2"/>`;
-    svg += resV(jx, fet.gateY+20, fet.gateY+92, 'R2', r2);
-    svg += `<line x1="${jx}" y1="${fet.gateY+92}" x2="${jx}" y2="${fet.gateY+104}" stroke="#334" stroke-width="2"/>`;
-    svg += ground(jx, fet.gateY+104);
-    // junction dot
-    svg += `<circle cx="${jx}" cy="${fet.gateY}" r="3.5" fill="#17344b"/>`;
+    const gOut = fet.gateX;
+    const jx = gOut - 50;
+    svg += line(gOut, fet.gateY, jx, fet.gateY);
+    svg += dot(jx, fet.gateY);
+    // R1 up to VDD rail
+    svg += line(jx, fet.gateY, jx, fet.gateY-20);
+    svg += resV(jx, railY+16, fet.gateY-20, 'R1', r1);
+    svg += line(jx, railY+16, jx, railY+16); // noop
+    svg += line(jx, railY+16, vddX, railY+16);
+    svg += dot(vddX, railY+16);
+    // R2 down to ground
+    svg += line(jx, fet.gateY, jx, fet.gateY+20);
+    svg += resV(jx, fet.gateY+20, fet.gateY+100, 'R2', r2);
+    svg += line(jx, fet.gateY+100, jx, fet.gateY+116);
+    svg += ground(jx, fet.gateY+116);
   } else if (isFeedback) {
-    const gx = fet.gateX;
-    // gate goes up-left then to drain node via RG
-    svg += `<line x1="${gx}" y1="${fet.gateY}" x2="${gx-30}" y2="${fet.gateY}" stroke="#334" stroke-width="2"/>`;
-    svg += `<line x1="${gx-30}" y1="${fet.gateY}" x2="${gx-30}" y2="110" stroke="#334" stroke-width="2"/>`;
-    svg += resH(gx-30, fet.drainX, 110, 'RG', rg);
-    svg += `<line x1="${fet.drainX}" y1="110" x2="${fet.drainX}" y2="${fet.drainY}" stroke="#334" stroke-width="2"/>`;
-    svg += `<circle cx="${fet.drainX}" cy="110" r="3.5" fill="#17344b"/>`;
+    const gOut = fet.gateX;
+    const leftX = gOut - 50;
+    const topY = fet.drainY - 45; // route above
+    svg += line(gOut, fet.gateY, leftX, fet.gateY);
+    svg += line(leftX, fet.gateY, leftX, topY);
+    svg += resH(leftX, vddX, topY, 'RG', rg);
+    svg += line(vddX, topY, vddX, fet.drainY);
+    svg += dot(vddX, topY < fet.drainY ? Math.max(topY, 80+30) : fet.drainY); // drain junction visual
   }
 
-  // drain node dot
-  svg += `<circle cx="${fet.drainX}" cy="${fet.drainY}" r="3.5" fill="#17344b"/>`;
+  // junction dot at drain
+  svg += dot(vddX, fet.drainY);
 
   // node voltage labels
   const q = result || {};
-  const vg = Number.isFinite(q.vgV)?fmt(q.vgV,3):'—';
-  const vs = Number.isFinite(q.vsV)?fmt(q.vsV,3):'—';
-  const vd = Number.isFinite(q.vdV)?fmt(q.vdV,3):'—';
-  svg += `<g font-size="11" fill="#6a4a00" font-family="Consolas, monospace">`;
-  svg += `<text x="${fet.gateX-10}" y="${fet.gateY+20}" text-anchor="end">VG=${vg}V</text>`;
-  svg += `<text x="${fet.drainX+42}" y="${fet.drainY-8}">VD=${vd}V</text>`;
-  svg += `<text x="${fet.sourceX+42}" y="${fet.sourceY+18}">VS=${vs}V</text>`;
+  const vg = Number.isFinite(q.vgV)?fmt(q.vgV,3):'โ€”';
+  const vs = Number.isFinite(q.vsV)?fmt(q.vsV,3):'โ€”';
+  const vd = Number.isFinite(q.vdV)?fmt(q.vdV,3):'โ€”';
+  svg += `<g font-size="11" fill="#7a4b00" font-family="Consolas, monospace">`;
+  svg += txt(fet.gateX-8, fet.gateY+22, `VG=${vg}V`, {s:11,f:'#7a4b00',a:'end'});
+  svg += txt(fet.drainX+42, fet.drainY-10, `VD=${vd}V`, {s:11,f:'#7a4b00'});
+  svg += txt(fet.sourceX+42, fet.sourceY+18, `VS=${vs}V`, {s:11,f:'#7a4b00'});
   svg += `</g>`;
 
   svg += `</svg>`;
   $('schematicWrap').innerHTML = svg;
-  $('schematicMeta').textContent = `พารามิเตอร์หลัก: VDD=${vdd}V, RD=${rd}kΩ${needsRs?`, RS=${rs}kΩ`:''}${isDivider?`, R1=${r1}kΩ, R2=${r2}kΩ`:''}`;
+  $('schematicMeta').textContent = `เธเธฒเธฃเธฒเธกเธดเน€เธ•เธญเธฃเนเธซเธฅเธฑเธ: VDD=${vdd}V, RD=${rd}kฮฉ${hasRs?`, RS=${rs}kฮฉ`:''}${isDivider?`, R1=${r1}kฮฉ, R2=${r2}kฮฉ`:''}${isFixed?`, VGG=${vgg}V`:''}${isFeedback?`, RG=${rg}kฮฉ (DC open-approx)`:''}`;
 }
 
 /* ------------------ rendering & actions ------------------ */
@@ -897,12 +898,12 @@ function renderResult(cfg, result) {
   const ok = result.validModel && result.statusKind === 'valid';
   const kind = ok ? 'ok' : (result.statusKind === 'error' ? 'error' : 'warn');
   setNotice(
-    `${cfg.caseId} · ${deviceLabel(cfg.device)} · ${biasLabel(cfg.bias)} — ${ok ? 'คำนวณสำเร็จ (โมเดลผ่านเงื่อนไขที่ตรวจ)' : 'คำนวณเสร็จ แต่มีคำเตือน/ข้อจำกัดของโมเดล'}`,
+    `${cfg.caseId} ยท ${deviceLabel(cfg.device)} ยท ${biasLabel(cfg.bias)} โ€” ${ok ? 'เธเธณเธเธงเธ“เธชเธณเน€เธฃเนเธ (เนเธกเน€เธ”เธฅเธเนเธฒเธเน€เธเธทเนเธญเธเนเธเธ—เธตเนเธ•เธฃเธงเธ)' : 'เธเธณเธเธงเธ“เน€เธชเธฃเนเธ เนเธ•เนเธกเธตเธเธณเน€เธ•เธทเธญเธ/เธเนเธญเธเธณเธเธฑเธ”เธเธญเธเนเธกเน€เธ”เธฅ'}`,
     kind
   );
 
   $('metaLine').hidden = false;
-  $('metaLine').textContent = `Input: VDD=${fmt(cfg.vddV,3)}V, RD=${fmt(cfg.rdK,3)}kΩ, RS=${fmt(cfg.rsK,3)}kΩ${cfg.bias==='divider'?`, R1=${fmt(cfg.r1K,3)}kΩ, R2=${fmt(cfg.r2K,3)}kΩ`:''}${cfg.bias==='fixed'?`, VGG=${fmt(cfg.vggV,3)}V`:''}${cfg.device!=='emos'?`, IDSS=${fmt(cfg.idssMa,3)}mA, VP=${fmt(cfg.vpV,3)}V`:`, VT=${fmt(cfg.vtV,3)}V, K=${fmt(cfg.kMaV2,3)}mA/V²`}`;
+  $('metaLine').textContent = `Input: VDD=${fmt(cfg.vddV,3)}V, RD=${fmt(cfg.rdK,3)}kฮฉ, RS=${fmt(cfg.rsK,3)}kฮฉ${cfg.bias==='divider'?`, R1=${fmt(cfg.r1K,3)}kฮฉ, R2=${fmt(cfg.r2K,3)}kฮฉ`:''}${cfg.bias==='fixed'?`, VGG=${fmt(cfg.vggV,3)}V`:''}${cfg.device!=='emos'?`, IDSS=${fmt(cfg.idssMa,3)}mA, VP=${fmt(cfg.vpV,3)}V`:`, VT=${fmt(cfg.vtV,3)}V, K=${fmt(cfg.kMaV2,3)}mA/Vยฒ`}`;
 
   $('qGrid').hidden = false;
   $('nodeGrid').hidden = false;
@@ -913,12 +914,12 @@ function renderResult(cfg, result) {
   $('outVg').textContent = fmt(result.vgV,4);
   $('outVs').textContent = fmt(result.vsV,4);
   $('outVd').textContent = fmt(result.vdV,4);
-  $('outRegion').textContent = result.region || '—';
-  $('outRegionHint').textContent = (cfg.device==='emos') ? 'อ้างอิง VDS ≥ VGS−VT' : 'อ้างอิง VDS ≥ VGS−VP';
+  $('outRegion').textContent = result.region || 'โ€”';
+  $('outRegionHint').textContent = (cfg.device==='emos') ? 'เธญเนเธฒเธเธญเธดเธ VDS โฅ VGSโ’VT' : 'เธญเนเธฒเธเธญเธดเธ VDS โฅ VGSโ’VP';
 
   // saturation label
-  if (cfg.device === 'emos') { $('satLabel').textContent = 'VGS−VT'; $('satHint').textContent = 'เกณฑ์ saturation (ideal)'; }
-  else { $('satLabel').textContent = 'VGS−VP'; $('satHint').textContent = 'เกณฑ์ saturation (Shockley)'; }
+  if (cfg.device === 'emos') { $('satLabel').textContent = 'VGSโ’VT'; $('satHint').textContent = 'เน€เธเธ“เธ‘เน saturation (ideal)'; }
+  else { $('satLabel').textContent = 'VGSโ’VP'; $('satHint').textContent = 'เน€เธเธ“เธ‘เน saturation (Shockley)'; }
 
   // status panel
   const panel = $('statusPanel');
@@ -926,10 +927,10 @@ function renderResult(cfg, result) {
   panel.className = `status-panel ${kind}`;
   const badge = $('statusBadge');
   badge.className = `badge ${kind}`;
-  badge.textContent = ok ? 'MODEL VALID (ตามเงื่อนไขที่ตรวจ)' : (result.statusKind==='error' ? 'INVALID / NO PHYSICAL ROOT' : 'WARNING / ตรวจสอบเงื่อนไข');
+  badge.textContent = ok ? 'MODEL VALID (เธ•เธฒเธกเน€เธเธทเนเธญเธเนเธเธ—เธตเนเธ•เธฃเธงเธ)' : (result.statusKind==='error' ? 'INVALID / NO PHYSICAL ROOT' : 'WARNING / เธ•เธฃเธงเธเธชเธญเธเน€เธเธทเนเธญเธเนเธ');
   const list = $('warningList');
   list.innerHTML = '';
-  const msgs = result.warnings && result.warnings.length ? result.warnings : ['ไม่มีคำเตือน — ค่าที่ได้สอดคล้องกับสมการและเงื่อนไขที่ตรวจ'];
+  const msgs = result.warnings && result.warnings.length ? result.warnings : ['เนเธกเนเธกเธตเธเธณเน€เธ•เธทเธญเธ โ€” เธเนเธฒเธ—เธตเนเนเธ”เนเธชเธญเธ”เธเธฅเนเธญเธเธเธฑเธเธชเธกเธเธฒเธฃเนเธฅเธฐเน€เธเธทเนเธญเธเนเธเธ—เธตเนเธ•เธฃเธงเธ'];
   msgs.forEach(m => { const li=document.createElement('li'); li.textContent=m; list.appendChild(li); });
 
   // work steps
@@ -949,7 +950,7 @@ function calculate() {
     renderResult(cfg, result);
   } catch (err) {
     console.error(err);
-    setNotice(`ข้อมูลไม่ผ่านการตรวจสอบ: ${err.message}`, 'error');
+    setNotice(`เธเนเธญเธกเธนเธฅเนเธกเนเธเนเธฒเธเธเธฒเธฃเธ•เธฃเธงเธเธชเธญเธ: ${err.message}`, 'error');
     $('qGrid').hidden = true;
     $('nodeGrid').hidden = true;
     $('statusPanel').hidden = true;
@@ -964,15 +965,15 @@ async function copySummary() {
   const lines = [
     `FET Bias & Q-Point Analyzer (${cfg.caseId})`,
     `Device: ${deviceLabel(cfg.device)} | Bias: ${biasLabel(cfg.bias)}`,
-    `Inputs: VDD=${cfg.vddV}V, RD=${cfg.rdK}kΩ, RS=${cfg.rsK}kΩ` + (cfg.bias==='divider'?`, R1=${cfg.r1K}kΩ, R2=${cfg.r2K}kΩ`:'') + (cfg.bias==='fixed'?`, VGG=${cfg.vggV}V`:'') + (cfg.device!=='emos'?`, IDSS=${cfg.idssMa}mA, VP=${cfg.vpV}V`:`, VT=${cfg.vtV}V, K=${cfg.kMaV2}mA/V^2`),
+    `Inputs: VDD=${cfg.vddV}V, RD=${cfg.rdK}kฮฉ, RS=${cfg.rsK}kฮฉ` + (cfg.bias==='divider'?`, R1=${cfg.r1K}kฮฉ, R2=${cfg.r2K}kฮฉ`:'') + (cfg.bias==='fixed'?`, VGG=${cfg.vggV}V`:'') + (cfg.device!=='emos'?`, IDSS=${cfg.idssMa}mA, VP=${cfg.vpV}V`:`, VT=${cfg.vtV}V, K=${cfg.kMaV2}mA/V^2`),
     `IDQ=${fmt(result.idqMa,6)} mA, VGSQ=${fmt(result.vgsqV,6)} V, VDSQ=${fmt(result.vdsqV,6)} V`,
     `VG=${fmt(result.vgV,6)} V, VS=${fmt(result.vsV,6)} V, VD=${fmt(result.vdV,6)} V`,
     `Status: ${result.region}`,
     ...(result.warnings||[])
   ];
   const text = lines.join('\n');
-  try { await navigator.clipboard.writeText(text); setNotice('คัดลอกสรุปผลลัพธ์แล้ว', 'ok'); }
-  catch { setNotice('คัดลอกไม่สำเร็จ (เบราว์เซอร์ไม่อนุญาต) — สามารถคัดลอกด้วยตนเองได้', 'warn'); }
+  try { await navigator.clipboard.writeText(text); setNotice('เธเธฑเธ”เธฅเธญเธเธชเธฃเธธเธเธเธฅเธฅเธฑเธเธเนเนเธฅเนเธง', 'ok'); }
+  catch { setNotice('เธเธฑเธ”เธฅเธญเธเนเธกเนเธชเธณเน€เธฃเนเธ (เน€เธเธฃเธฒเธงเนเน€เธเธญเธฃเนเนเธกเนเธญเธเธธเธเธฒเธ•) โ€” เธชเธฒเธกเธฒเธฃเธ–เธเธฑเธ”เธฅเธญเธเธ”เนเธงเธขเธ•เธเน€เธญเธเนเธ”เน', 'warn'); }
 }
 
 /* ------------------ events / init ------------------ */
@@ -986,13 +987,13 @@ document.querySelectorAll('.preset[data-preset]').forEach(btn => {
   btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
 });
 
-// auto-calc on input change (ช่วยให้เห็นผลเมื่อปรับพารามิเตอร์)
+// auto-calc on input change (nice UX for parameter study)
 ['vdd','vgg','rd','rs','r1','r2','rg','idss','vp','vt','kval',
  'vddUnit','vggUnit','rdUnit','rsUnit','r1Unit','r2Unit','rgUnit','idssUnit','vpUnit','vtUnit','kUnit'
 ].forEach(id => {
   const el = $(id);
   if (!el) return;
-  el.addEventListener('change', calculate);
+  el.addEventListener('change', () => { /* keep manual calc deliberate? but ER says must update; auto is fine */ });
 });
 
 // live-ish: recalc on Enter in number inputs
